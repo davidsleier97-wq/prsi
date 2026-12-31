@@ -618,6 +618,10 @@
                             <button onclick="copyOnlineInvite()" class="bg-white/10 hover:bg-white/15 text-white text-xs px-3 py-1.5 rounded-lg cursor-pointer">Kopírovat odkaz</button>
                         </div>
                         <div id="online-lobby-players" class="grid sm:grid-cols-2 gap-2"></div>
+                        <label id="online-fill-bots-wrap" class="hidden flex items-center justify-between gap-3 bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-xs cursor-pointer">
+                            <span><b>🤖 Doplnit volná místa boty</b><br><span class="text-white/60">Vyplnit zbytek do 4 hráčů počítačem.</span></span>
+                            <input id="online-fill-bots" type="checkbox" onchange="setFillBots(this.checked)" class="w-4 h-4 accent-amber-500 cursor-pointer">
+                        </label>
                         <button id="online-start-btn" onclick="startOnlineGame()" class="hidden w-full bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-black text-sm py-2 rounded-xl cursor-pointer">Spustit hru</button>
                     </div>
                 </div>
@@ -2333,6 +2337,10 @@
             if (onlineSocket) onlineSocket.emit('startGame');
         }
 
+        function setFillBots(enabled) {
+            if (onlineSocket) onlineSocket.emit('setFillBots', { enabled });
+        }
+
         function copyOnlineInvite() {
             if (!onlineRoomCode) return;
             const url = `${location.origin}${location.pathname}?online=1&room=${onlineRoomCode}`;
@@ -2348,6 +2356,10 @@
             document.getElementById('online-room-code').textContent = state.code;
             document.getElementById('online-lobby-players').innerHTML = state.players.map(p => `<div class="bg-white/5 border border-white/10 rounded-lg p-2"><b>${p.avatar} ${p.name}</b><div class="text-xs text-white/60">${p.id === state.hostId ? 'Host' : 'Hráč'} · ${p.cardCount} karet</div></div>`).join('');
             const isHost = state.hostId === onlineMyId;
+            const fillWrap = document.getElementById('online-fill-bots-wrap');
+            const fillInput = document.getElementById('online-fill-bots');
+            fillWrap.classList.toggle('hidden', !isHost);
+            fillInput.checked = state.fillBots === true;
             const startBtn = document.getElementById('online-start-btn');
             startBtn.classList.toggle('hidden', !isHost);
             startBtn.disabled = state.players.length < 2;
@@ -2374,8 +2386,8 @@
                 name: p.name,
                 serverName: p.name,
                 serverAvatar: p.avatar,
-                isBot: false,
-                botIndex: idx,
+                isBot: p.isBot === true,
+                botIndex: p.botIndex || idx,
                 hand: idx === 0 ? state.myHand : Array(p.cardCount).fill({ suit: 'srdce', rank: '7' }),
                 finished: p.finished,
                 lastDrawCount: 0
