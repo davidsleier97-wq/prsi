@@ -98,8 +98,26 @@ function leaveCurrentRoom(socket) {
     broadcastRoom(room);
 }
 
+function endRoomForPlayerLeave(room, player) {
+    clearRoomTimer(room);
+    const name = player.name || 'Hráč';
+    io.to(room.code).emit('mpPlayerLeft', { name });
+    room.players.forEach((p) => {
+        const socket = io.sockets.sockets.get(p.id);
+        if (socket) {
+            socket.leave(room.code);
+            socket.data.roomCode = null;
+        }
+    });
+    rooms.delete(room.code);
+}
+
 function removePlayerAfterGrace(room, player) {
     if (room.players.includes(player) && player.disconnected) {
+        if (room.started) {
+            endRoomForPlayerLeave(room, player);
+            return;
+        }
         room.players = room.players.filter((p) => p !== player);
         delete room.roundVotes[player.id];
         if (room.players.length === 0) {
@@ -421,6 +439,14 @@ io.on('connection', (socket) => {
         const room = rooms.get(socket.data.roomCode);
         if (!room || room.hostId !== socket.id || room.players.length < 2) return;
         resetAndStartRoom(room);
+    });
+
+    socket.on('leaveGame', () => {
+        const room = rooms.get(socket.data.roomCode);
+        if (!room) return;
+        const player = room.players.find((p) => p.id === socket.id);
+        if (!player) return;
+        endRoomForPlayerLeave(room, player);
     });
 
     socket.on('playCard', ({ cardIndex, chosenSuit } = {}) => {
