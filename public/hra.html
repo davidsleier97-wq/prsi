@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PrĹˇĂ­ - Prototyp</title>
+    <title>Prší - Prototyp</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="/socket.io/socket.io.js"></script>
     <style>
@@ -90,7 +90,7 @@
         .deck-theme-btn.premium-locked { opacity: 0.55; cursor: not-allowed; }
         .table-theme-btn.premium-locked::after,
         .deck-theme-btn.premium-locked::after {
-            content: 'đź”’';
+            content: '🔒';
             position: absolute;
             top: 4px;
             right: 5px;
@@ -185,7 +185,7 @@
         .card.border-kule { border-color: #f59e0b; background: #fffbeb; }
         .card.border-listy { border-color: #22c55e; background: #f0fdf4; }
 
-        /* ReĹľim vysokĂ©ho kontrastu a vÄ›tĹˇĂ­ch rohĹŻ/popiskĹŻ pro lepĹˇĂ­ ÄŤitelnost na mobilu */
+        /* Režim vysokého kontrastu a větších rohů/popisků pro lepší čitelnost na mobilu */
         body.high-contrast-cards .card {
             border-width: 4px;
             box-shadow: 0 8px 18px rgba(0,0,0,0.62);
@@ -246,7 +246,7 @@
             opacity: 0.92;
         }
         .card-back::after {
-            content: 'PRĹ ĂŤ';
+            content: 'PRŠÍ';
             position: relative;
             z-index: 2;
             color: #f5e6c8;
@@ -291,7 +291,7 @@
             background: radial-gradient(circle, #059669 0%, #064e3b 100%);
         }
         body.deck-animals .card-back::after {
-            content: 'đź¦Š';
+            content: '🦊';
             font-size: 22px;
             letter-spacing: 0;
             padding: 3px 5px;
@@ -301,7 +301,7 @@
         body.deck-beer .card-back {
             background: radial-gradient(circle, #fbbf24 0%, #92400e 55%, #451a03 100%);
         }
-        body.deck-beer .card-back::after { content: 'đźŤş'; font-size: 22px; border: 0; background: transparent; }
+        body.deck-beer .card-back::after { content: '🍺'; font-size: 22px; border: 0; background: transparent; }
         body.deck-retro .card-back {
             background: repeating-linear-gradient(45deg, #ec4899 0 8px, #38bdf8 8px 16px, #111827 16px 24px);
         }
@@ -317,11 +317,11 @@
         body.deck-diamonds .card-back {
             background: radial-gradient(circle, #bae6fd 0%, #0ea5e9 45%, #1e3a8a 100%);
         }
-        body.deck-diamonds .card-back::after { content: 'â™¦'; font-size: 24px; border: 0; background: transparent; }
+        body.deck-diamonds .card-back::after { content: '♦'; font-size: 24px; border: 0; background: transparent; }
         body.deck-pickaxe .card-back {
             background: radial-gradient(circle, #e5e7eb 0%, #64748b 45%, #111827 100%);
         }
-        body.deck-pickaxe .card-back::after { content: 'â›Ź'; font-size: 22px; border: 0; background: transparent; }
+        body.deck-pickaxe .card-back::after { content: '⛏'; font-size: 22px; border: 0; background: transparent; }
         body.deck-grass .card-back {
             background: linear-gradient(#22c55e 0 32%, #7c3f12 32% 100%);
         }
@@ -329,7 +329,7 @@
         body.deck-poro .card-back {
             background: radial-gradient(circle, #e0f2fe 0%, #93c5fd 45%, #1e3a8a 100%);
         }
-        body.deck-poro .card-back::after { content: 'đź» PORO'; font-size: 9px; letter-spacing: 0; border: 0; background: transparent; }
+        body.deck-poro .card-back::after { content: '🐻 PORO'; font-size: 9px; letter-spacing: 0; border: 0; background: transparent; }
         .bot-mini-card {
             width: 34px;
             height: 50px;
@@ -341,7 +341,7 @@
             letter-spacing: 0.5px;
             padding: 1px 2px;
         }
-        /* HlavnĂ­ menu */
+        /* Hlavní menu */
         .menu-panel {
             background: linear-gradient(160deg, rgba(28, 25, 23, 0.96), rgba(15, 23, 18, 0.96));
             border: 2px solid rgba(245, 158, 11, 0.55);
@@ -412,7 +412,7 @@
             background: rgba(255,255,255,0.92);
             box-shadow: 0 2px 6px rgba(0,0,0,0.3);
         }
-        /* Animace pro poklĂˇdĂˇnĂ­ a lĂ­zĂˇnĂ­ karet */
+        /* Animace pro pokládání a lízání karet */
         @keyframes playFromBottom {
             0% { transform: translateY(70px) scale(0.85) rotate(-6deg); opacity: 0.4; }
             70% { transform: translateY(-6px) scale(1.04) rotate(1deg); opacity: 1; }
@@ -448,7 +448,7 @@
 <body class="h-screen w-screen flex flex-col justify-between p-4 text-white">
     <div id="table-decor" aria-hidden="true"></div>
 
-    <!-- HornĂ­ liĹˇta: SoupeĹ™i (1-3 poÄŤĂ­taÄŤe) -->
+    <!-- Horní lišta: Soupeři (1-3 počítače) -->
     <div class="flex flex-col items-center">
         <div class="flex items-center gap-3 mb-2">
             <span id="bot-status" class="text-yellow-300 text-sm font-medium animate-pulse min-h-[20px]"></span>
@@ -456,138 +456,138 @@
         <div id="bots-bar" class="flex flex-wrap justify-center items-start gap-3 sm:gap-5 w-full max-w-5xl min-h-[112px]"></div>
     </div>
 
-    <!-- StĹ™ed stolu: BalĂ­ÄŤek a OdklĂˇdacĂ­ hromĂˇdka -->
+    <!-- Střed stolu: Balíček a Odkládací hromádka -->
     <div class="flex flex-col items-center gap-4 my-auto">
         <div id="game-message" class="bg-black/50 px-6 py-2 rounded-full text-base font-medium border border-white/20 shadow-lg text-center min-w-[260px]">
-            Tvoje kolo! Vyber kartu nebo si lĂ­zni.
+            Tvoje kolo! Vyber kartu nebo si lízni.
         </div>
 
         <div class="flex items-center gap-10">
-            <!-- DobĂ­racĂ­ balĂ­ÄŤek -->
+            <!-- Dobírací balíček -->
             <div class="flex flex-col items-center gap-2">
-                <div id="deck-pile" class="card card-back hover:scale-105 transition-transform" title="LĂ­znout kartu"></div>
-                <span class="text-xs text-white/80 bg-black/30 px-2 py-0.5 rounded"><span id="deck-label">BalĂ­ÄŤek</span>: <span id="deck-count">23</span></span>
+                <div id="deck-pile" class="card card-back hover:scale-105 transition-transform" title="Líznout kartu"></div>
+                <span class="text-xs text-white/80 bg-black/30 px-2 py-0.5 rounded"><span id="deck-label">Balíček</span>: <span id="deck-count">23</span></span>
             </div>
 
-            <!-- OdklĂˇdacĂ­ hromĂˇdka -->
+            <!-- Odkládací hromádka -->
             <div class="flex flex-col items-center gap-2">
                 <div id="discard-pile" class="min-w-[90px] min-h-[134px]"></div>
                 <div id="active-suit-indicator" class="suit-badge text-sm"></div>
             </div>
         </div>
 
-        <!-- TlaÄŤĂ­tko pro stĂˇnĂ­ (pĹ™i esu) -->
+        <!-- Tlačítko pro stání (při esu) -->
         <button id="stand-btn" class="hidden bg-red-600 hover:bg-red-500 text-white font-bold px-6 py-2 rounded-full shadow-lg transition transform hover:scale-105 cursor-pointer">
-            StojĂ­m kolo (Eso)
+            Stojím kolo (Eso)
         </button>
     </div>
 
-    <!-- SpodnĂ­ ÄŤĂˇst: HrĂˇÄŤ -->
+    <!-- Spodní část: Hráč -->
     <div class="flex flex-col items-center">
         <div class="flex flex-wrap justify-center items-center gap-2 sm:gap-3 mb-2">
             <span class="bg-black/40 px-4 py-1 rounded-full text-sm font-semibold border border-white/10">
-                <span id="player-avatar-badge">đź§‘</span> <span id="player-label">Ty</span> (<span id="player-count">4</span>)
+                <span id="player-avatar-badge">🧑</span> <span id="player-label">Ty</span> (<span id="player-count">4</span>)
             </span>
             <span id="turn-timer-badge" class="bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 px-3 py-1 rounded-full text-xs font-extrabold tabular-nums">
-                âŹ± 15s
+                ⏱ 15s
             </span>
             <span id="difficulty-badge" class="bg-amber-500/20 border border-amber-400/40 text-amber-200 px-3 py-1 rounded-full text-xs font-semibold">
-                BÄ›ĹľnĂˇ
+                Běžná
             </span>
             <button id="sound-btn" class="bg-white/10 hover:bg-white/20 px-3 py-1 rounded-full text-xs transition cursor-pointer" title="Zapnout/vypnout zvuk">
-                đź”Š Zvuk
+                🔊 Zvuk
             </button>
             <button id="restart-btn" class="bg-white/10 hover:bg-white/20 px-3 py-1 rounded-full text-xs transition cursor-pointer">
-                đź”„ NovĂˇ hra
+                🔄 Nová hra
             </button>
             <button id="menu-open-btn" onclick="openMainMenu()" class="bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-200 px-3 py-1 rounded-full text-xs transition cursor-pointer">
-                â° Menu
+                ☰ Menu
             </button>
         </div>
         <div id="player-hand" class="flex justify-center items-end flex-nowrap w-full max-w-4xl overflow-x-auto px-6 pt-10 pb-3 min-h-[175px]"></div>
     </div>
 
-    <!-- HlavnĂ­ menu -->
+    <!-- Hlavní menu -->
     <div id="main-menu-modal" class="fixed inset-0 bg-black/75 flex items-center justify-center z-50 backdrop-blur-sm p-4" style="display: none;">
         <div class="menu-panel rounded-3xl p-6 sm:p-8 w-full max-w-lg text-white">
             <div class="flex items-start justify-between gap-3 mb-6">
                 <div>
-                    <p id="menu-subtitle" class="text-xs uppercase tracking-widest text-amber-400 font-semibold">TradiÄŤnĂ­ karetnĂ­ hra</p>
-                    <h1 id="menu-title" class="text-3xl font-black tracking-tight">PRĹ ĂŤ</h1>
+                    <p id="menu-subtitle" class="text-xs uppercase tracking-widest text-amber-400 font-semibold">Tradiční karetní hra</p>
+                    <h1 id="menu-title" class="text-3xl font-black tracking-tight">PRŠÍ</h1>
                 </div>
                 <div class="flex flex-col items-end gap-1.5">
                     <div class="flex items-center gap-2">
-                        <button type="button" onclick="openMenuSection('profile')" class="flex items-center gap-1.5 bg-white/10 hover:bg-amber-500/25 border border-white/15 hover:border-amber-400/60 px-2.5 py-1 rounded-full text-xs font-bold cursor-pointer transition" title="OtevĹ™Ă­t profil a vzhled">
-                            <span id="menu-player-avatar">đź§‘</span>
+                        <button type="button" onclick="openMenuSection('profile')" class="flex items-center gap-1.5 bg-white/10 hover:bg-amber-500/25 border border-white/15 hover:border-amber-400/60 px-2.5 py-1 rounded-full text-xs font-bold cursor-pointer transition" title="Otevřít profil a vzhled">
+                            <span id="menu-player-avatar">🧑</span>
                             <span id="menu-player-nick">Ty</span>
                         </button>
                         <button id="menu-close-btn" onclick="closeMainMenu()" class="hidden bg-white/10 hover:bg-white/20 text-white/80 px-3 py-1 rounded-full text-xs font-semibold cursor-pointer">
-                            âś• ZpÄ›t do hry
+                            ✕ Zpět do hry
                         </button>
                     </div>
                     <div id="menu-stats-summary" class="flex flex-wrap justify-end gap-1.5 text-[11px] text-white/80">
                         <span class="bg-black/40 border border-white/10 px-2 py-0.5 rounded-md"><span id="stat-games-label">Hry</span>: <strong id="stat-games" class="text-amber-300">0</strong></span>
                         <span class="bg-black/40 border border-white/10 px-2 py-0.5 rounded-md"><span id="stat-1v1-label">1v1</span>: <strong id="stat-1v1" class="text-emerald-300">0</strong></span>
-                        <span class="bg-black/40 border border-white/10 px-2 py-0.5 rounded-md"><span id="stat-multi-label">VĂ­ce</span>: <strong id="stat-multi" class="text-sky-300">0</strong></span>
-                        <span class="bg-black/40 border border-white/10 px-2 py-0.5 rounded-md"><span id="stat-streak-label">SĂ©rie</span>: <strong id="stat-streak" class="text-violet-300">0</strong></span>
+                        <span class="bg-black/40 border border-white/10 px-2 py-0.5 rounded-md"><span id="stat-multi-label">Více</span>: <strong id="stat-multi" class="text-sky-300">0</strong></span>
+                        <span class="bg-black/40 border border-white/10 px-2 py-0.5 rounded-md"><span id="stat-streak-label">Série</span>: <strong id="stat-streak" class="text-violet-300">0</strong></span>
                     </div>
                 </div>
             </div>
 
-            <!-- ĂšroveĹ 1: HlavnĂ­ polĂ­ÄŤka -->
+            <!-- Úroveň 1: Hlavní políčka -->
             <div id="menu-root" class="grid grid-cols-1 gap-3">
                 <button onclick="openMenuSection('play')" class="menu-tile flex items-center justify-between bg-white/5 hover:bg-white/10 border border-white/15 rounded-2xl p-4 text-left cursor-pointer">
                     <div class="flex items-center gap-3.5">
-                        <span class="w-11 h-11 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-2xl">đźŹ</span>
+                        <span class="w-11 h-11 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-2xl">🃏</span>
                         <div>
-                            <div id="menu-play-label" class="text-lg font-bold">HrĂˇt</div>
-                            <div id="menu-play-desc" class="text-xs text-white/65">1â€“3 poÄŤĂ­taÄŤe, pozvĂˇnĂ­ kamarĂˇda nebo online</div>
+                            <div id="menu-play-label" class="text-lg font-bold">Hrát</div>
+                            <div id="menu-play-desc" class="text-xs text-white/65">1–3 počítače, pozvání kamaráda nebo online</div>
                         </div>
                     </div>
-                    <span class="text-amber-400 text-xl">â€ş</span>
+                    <span class="text-amber-400 text-xl">›</span>
                 </button>
 
                 <button onclick="openMenuSection('settings')" class="menu-tile flex items-center justify-between bg-white/5 hover:bg-white/10 border border-white/15 rounded-2xl p-4 text-left cursor-pointer">
                     <div class="flex items-center gap-3.5">
-                        <span class="w-11 h-11 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-2xl">âš™ď¸Ź</span>
+                        <span class="w-11 h-11 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-2xl">⚙️</span>
                         <div>
-                            <div id="menu-settings-label" class="text-lg font-bold">NastavenĂ­</div>
-                            <div id="menu-settings-desc" class="text-xs text-white/65">Profil, obtĂ­Ĺľnost, rychlost, kontrast, zvuk a jazyk</div>
+                            <div id="menu-settings-label" class="text-lg font-bold">Nastavení</div>
+                            <div id="menu-settings-desc" class="text-xs text-white/65">Profil, obtížnost, rychlost, kontrast, zvuk a jazyk</div>
                         </div>
                     </div>
-                    <span class="text-amber-400 text-xl">â€ş</span>
+                    <span class="text-amber-400 text-xl">›</span>
                 </button>
 
                 <button onclick="openMenuSection('rules')" class="menu-tile flex items-center justify-between bg-white/5 hover:bg-white/10 border border-white/15 rounded-2xl p-4 text-left cursor-pointer">
                     <div class="flex items-center gap-3.5">
-                        <span class="w-11 h-11 rounded-xl bg-violet-500/20 border border-violet-400/40 flex items-center justify-center text-2xl">đź“–</span>
+                        <span class="w-11 h-11 rounded-xl bg-violet-500/20 border border-violet-400/40 flex items-center justify-center text-2xl">📖</span>
                         <div>
                             <div id="menu-rules-label" class="text-lg font-bold">Pravidla</div>
-                            <div id="menu-rules-desc" class="text-xs text-white/65">KompletnĂ­ pravidla a speciĂˇlnĂ­ karty</div>
+                            <div id="menu-rules-desc" class="text-xs text-white/65">Kompletní pravidla a speciální karty</div>
                         </div>
                     </div>
-                    <span class="text-amber-400 text-xl">â€ş</span>
+                    <span class="text-amber-400 text-xl">›</span>
                 </button>
 
                 <button onclick="openMenuSection('support')" class="menu-tile flex items-center justify-between bg-white/5 hover:bg-white/10 border border-white/15 rounded-2xl p-4 text-left cursor-pointer">
                     <div class="flex items-center gap-3.5">
-                        <span class="w-11 h-11 rounded-xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-2xl">đź’¬</span>
+                        <span class="w-11 h-11 rounded-xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-2xl">💬</span>
                         <div>
                             <div id="menu-support-label" class="text-lg font-bold">Podpora</div>
-                            <div id="menu-support-desc" class="text-xs text-white/65">NĂˇpovÄ›da, pravidla a zpÄ›tnĂˇ vazba</div>
+                            <div id="menu-support-desc" class="text-xs text-white/65">Nápověda, pravidla a zpětná vazba</div>
                         </div>
                     </div>
-                    <span class="text-amber-400 text-xl">â€ş</span>
+                    <span class="text-amber-400 text-xl">›</span>
                 </button>
             </div>
 
-            <!-- Podmenu: HrĂˇt -->
+            <!-- Podmenu: Hrát -->
             <div id="menu-section-play" class="hidden space-y-3">
                 <div class="bg-emerald-600/20 border border-emerald-400/50 rounded-2xl p-4 space-y-3">
                     <div class="flex items-center justify-between gap-2">
                         <div>
-                            <div id="play-bot-title" class="font-bold text-base">đź¤– HrĂˇt s poÄŤĂ­taÄŤem</div>
-                            <div id="play-bot-desc" class="text-xs text-white/75">Vyber poÄŤet poÄŤĂ­taÄŤovĂ˝ch soupeĹ™ĹŻ (1â€“3)</div>
+                            <div id="play-bot-title" class="font-bold text-base">🤖 Hrát s počítačem</div>
+                            <div id="play-bot-desc" class="text-xs text-white/75">Vyber počet počítačových soupeřů (1–3)</div>
                         </div>
                         <div class="flex gap-1.5" id="bot-count-selector">
                             <button type="button" data-bots="1" onclick="setBotCount(1)" class="bot-count-btn px-3 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer bg-amber-500 text-stone-950">1</button>
@@ -597,29 +597,29 @@
                     </div>
                     <button type="button" onclick="startBotGame()" class="menu-tile w-full flex items-center justify-between bg-emerald-600/40 hover:bg-emerald-600/55 border border-emerald-300/50 rounded-xl px-4 py-2.5 text-left cursor-pointer">
                         <span id="play-bot-start-label" class="font-bold text-sm">Spustit partii</span>
-                        <span class="text-emerald-200 font-bold text-sm">START â€ş</span>
+                        <span class="text-emerald-200 font-bold text-sm">START ›</span>
                     </button>
                 </div>
 
                 <div class="bg-white/5 border border-white/15 rounded-2xl p-4 space-y-2.5">
                     <div class="flex items-center justify-between">
                         <div>
-                            <div id="play-online-title" class="font-bold text-base">đźŚ HrĂˇt online</div>
-                            <div id="play-online-desc" class="text-xs text-white/65">VytvoĹ™ mĂ­stnost nebo se pĹ™ipoj kĂłdem.</div>
+                            <div id="play-online-title" class="font-bold text-base">🌐 Hrát online</div>
+                            <div id="play-online-desc" class="text-xs text-white/65">Vytvoř místnost nebo se připoj kódem.</div>
                         </div>
                     </div>
-                    <div id="online-status" class="text-xs text-white/70">VytvoĹ™ mĂ­stnost nebo se pĹ™ipoj kĂłdem.</div>
+                    <div id="online-status" class="text-xs text-white/70">Vytvoř místnost nebo se připoj kódem.</div>
                     <div id="online-controls" class="grid sm:grid-cols-2 gap-2">
-                        <button id="online-create-btn" onclick="createOnlineRoom()" class="bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">VytvoĹ™it mĂ­stnost</button>
+                        <button id="online-create-btn" onclick="createOnlineRoom()" class="bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">Vytvořit místnost</button>
                         <div class="flex gap-1">
-                            <input id="online-join-code" maxlength="6" placeholder="KĂ“D" class="min-w-0 flex-1 bg-black/40 border border-white/15 rounded-lg px-2 text-xs uppercase font-mono text-amber-200">
-                            <button id="online-join-btn" onclick="joinOnlineRoom()" class="bg-sky-500 hover:bg-sky-400 text-stone-950 font-bold text-xs px-3 rounded-lg cursor-pointer">PĹ™ipojit</button>
+                            <input id="online-join-code" maxlength="6" placeholder="KÓD" class="min-w-0 flex-1 bg-black/40 border border-white/15 rounded-lg px-2 text-xs uppercase font-mono text-amber-200">
+                            <button id="online-join-btn" onclick="joinOnlineRoom()" class="bg-sky-500 hover:bg-sky-400 text-stone-950 font-bold text-xs px-3 rounded-lg cursor-pointer">Připojit</button>
                         </div>
                     </div>
                     <div id="online-room-panel" class="hidden space-y-2">
                         <div class="flex items-center justify-between gap-2">
-                            <div><span class="text-white/60 text-xs">MĂ­stnost:</span> <b id="online-room-code" class="text-amber-300 font-mono tracking-widest"></b></div>
-                            <button onclick="copyOnlineInvite()" class="bg-white/10 hover:bg-white/15 text-white text-xs px-3 py-1.5 rounded-lg cursor-pointer">KopĂ­rovat odkaz</button>
+                            <div><span class="text-white/60 text-xs">Místnost:</span> <b id="online-room-code" class="text-amber-300 font-mono tracking-widest"></b></div>
+                            <button onclick="copyOnlineInvite()" class="bg-white/10 hover:bg-white/15 text-white text-xs px-3 py-1.5 rounded-lg cursor-pointer">Kopírovat odkaz</button>
                         </div>
                         <div id="online-lobby-players" class="grid sm:grid-cols-2 gap-2"></div>
                         <button id="online-start-btn" onclick="startOnlineGame()" class="hidden w-full bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-black text-sm py-2 rounded-xl cursor-pointer">Spustit hru</button>
@@ -627,53 +627,53 @@
                 </div>
 
                 <button id="play-back-btn" onclick="openMenuSection('root')" class="w-full bg-white/10 hover:bg-white/15 text-white/90 text-sm font-semibold py-2.5 rounded-xl cursor-pointer">
-                    â† ZpÄ›t do menu
+                    ← Zpět do menu
                 </button>
             </div>
 
-            <!-- Podmenu: NastavenĂ­ -->
+            <!-- Podmenu: Nastavení -->
             <div id="menu-section-settings" class="hidden space-y-3 max-h-[68vh] overflow-y-auto pr-1">
                 <div class="bg-white/5 border border-white/15 rounded-2xl p-4 flex items-center justify-between gap-2">
                     <div>
-                        <div id="settings-difficulty-label" class="font-bold text-base">đź§  ObtĂ­Ĺľnost poÄŤĂ­taÄŤĹŻ</div>
-                        <div id="settings-difficulty-desc" class="text-xs text-white/65">BÄ›ĹľnĂˇ nebo chytĹ™ejĹˇĂ­ taktika</div>
+                        <div id="settings-difficulty-label" class="font-bold text-base">🧠 Obtížnost počítačů</div>
+                        <div id="settings-difficulty-desc" class="text-xs text-white/65">Běžná nebo chytřejší taktika</div>
                     </div>
                     <div class="flex gap-2">
                         <button id="diff-normal-btn" type="button" onclick="setBotDifficulty('normal')" class="bg-amber-500 text-stone-950 font-bold text-xs px-3 py-2 rounded-xl cursor-pointer">
-                            BÄ›ĹľnĂˇ
+                            Běžná
                         </button>
                         <button id="diff-smart-btn" type="button" onclick="setBotDifficulty('smart')" class="bg-white/15 text-white/80 font-bold text-xs px-3 py-2 rounded-xl cursor-pointer">
-                            ChytrĂˇ
+                            Chytrá
                         </button>
                     </div>
                 </div>
 
                 <div class="bg-white/5 border border-white/15 rounded-2xl p-4 flex items-center justify-between gap-2">
                     <div>
-                        <div id="settings-speed-label" class="font-bold text-base">âŹ± Rychlost hranĂ­</div>
-                        <div id="settings-speed-desc" class="text-xs text-white/65">BÄ›ĹľnĂˇ nebo pomalejĹˇĂ­ (2â€“5 s, pĹ™i 7/A jen 1 s)</div>
+                        <div id="settings-speed-label" class="font-bold text-base">⏱ Rychlost hraní</div>
+                        <div id="settings-speed-desc" class="text-xs text-white/65">Běžná nebo pomalejší (2–5 s, při 7/A jen 1 s)</div>
                     </div>
                     <div class="flex gap-2 shrink-0">
                         <button id="speed-normal-btn" type="button" onclick="setGameSpeed('normal')" class="bg-amber-500 text-stone-950 font-bold text-xs px-3 py-2 rounded-xl cursor-pointer">
-                            BÄ›ĹľnĂˇ
+                            Běžná
                         </button>
                         <button id="speed-slow-btn" type="button" onclick="setGameSpeed('slow')" class="bg-white/15 text-white/80 font-bold text-xs px-3 py-2 rounded-xl cursor-pointer">
-                            PomalejĹˇĂ­
+                            Pomalejší
                         </button>
                     </div>
                 </div>
 
                 <div class="bg-white/5 border border-white/15 rounded-2xl p-4 flex items-center justify-between gap-2">
                     <div>
-                        <div id="settings-contrast-label" class="font-bold text-base">đź”Ť Kontrast / velikost karet</div>
-                        <div id="settings-contrast-desc" class="text-xs text-white/65">BÄ›ĹľnĂ© nebo vÄ›tĹˇĂ­ rohy a popisky pro mobil</div>
+                        <div id="settings-contrast-label" class="font-bold text-base">🔍 Kontrast / velikost karet</div>
+                        <div id="settings-contrast-desc" class="text-xs text-white/65">Běžné nebo větší rohy a popisky pro mobil</div>
                     </div>
                     <div class="flex gap-2 shrink-0">
                         <button id="contrast-normal-btn" type="button" onclick="setCardContrast('normal')" class="bg-amber-500 text-stone-950 font-bold text-xs px-3 py-2 rounded-xl cursor-pointer">
-                            BÄ›ĹľnĂ©
+                            Běžné
                         </button>
                         <button id="contrast-large-btn" type="button" onclick="setCardContrast('large')" class="bg-white/15 text-white/80 font-bold text-xs px-3 py-2 rounded-xl cursor-pointer">
-                            VÄ›tĹˇĂ­ rohy
+                            Větší rohy
                         </button>
                     </div>
                 </div>
@@ -681,8 +681,8 @@
                 <div class="bg-white/5 border border-white/15 rounded-2xl p-4 space-y-3">
                     <div class="flex items-center justify-between">
                         <div>
-                            <div id="settings-sound-label" class="font-bold text-base">đź”Š Zvuk</div>
-                            <div id="settings-sound-desc" class="text-xs text-white/65">Zvuky karet a speciĂˇlnĂ­ch efektĹŻ</div>
+                            <div id="settings-sound-label" class="font-bold text-base">🔊 Zvuk</div>
+                            <div id="settings-sound-desc" class="text-xs text-white/65">Zvuky karet a speciálních efektů</div>
                         </div>
                         <button id="settings-sound-toggle" onclick="toggleSoundSetting()" class="bg-emerald-600 text-white font-bold text-xs px-4 py-2 rounded-xl cursor-pointer">
                             Zapnuto
@@ -697,8 +697,8 @@
 
                 <div class="bg-white/5 border border-white/15 rounded-2xl p-4 flex items-center justify-between gap-2">
                     <div>
-                        <div id="settings-haptics-label" class="font-bold text-base">đź“ł HaptickĂˇ odezva</div>
-                        <div id="settings-haptics-desc" class="text-xs text-white/65">Vibrace na mobilu pĹ™i speciĂˇlnĂ­ kartÄ›, tahu a odpoÄŤtu</div>
+                        <div id="settings-haptics-label" class="font-bold text-base">📳 Haptická odezva</div>
+                        <div id="settings-haptics-desc" class="text-xs text-white/65">Vibrace na mobilu při speciální kartě, tahu a odpočtu</div>
                     </div>
                     <button id="settings-haptics-toggle" type="button" onclick="toggleHapticsSetting()" class="bg-emerald-600 text-white font-bold text-xs px-4 py-2 rounded-xl cursor-pointer shrink-0">
                         Zapnuto
@@ -707,7 +707,7 @@
 
                 <div class="bg-white/5 border border-white/15 rounded-2xl p-4 flex items-center justify-between">
                     <div>
-                        <div id="settings-lang-label" class="font-bold text-base">đźŚŤ Jazyk</div>
+                        <div id="settings-lang-label" class="font-bold text-base">🌍 Jazyk</div>
                         <div id="settings-lang-desc" class="text-xs text-white/65">Jazyk menu a pravidel</div>
                     </div>
                     <div class="flex gap-2">
@@ -722,8 +722,8 @@
 
                 <div class="bg-red-950/35 border border-red-500/35 rounded-2xl p-4 flex items-center justify-between gap-3">
                     <div>
-                        <div id="settings-reset-label" class="font-bold text-base text-red-200">đź—‘ď¸Ź Reset statistik a nastavenĂ­</div>
-                        <div id="settings-reset-desc" class="text-xs text-white/65">SmaĹľe skĂłre, pĹ™ezdĂ­vku i vĹˇechny uloĹľenĂ© pĹ™edvolby</div>
+                        <div id="settings-reset-label" class="font-bold text-base text-red-200">🗑️ Reset statistik a nastavení</div>
+                        <div id="settings-reset-desc" class="text-xs text-white/65">Smaže skóre, přezdívku i všechny uložené předvolby</div>
                     </div>
                     <button id="settings-reset-btn" type="button" onclick="openResetConfirm()" class="bg-red-600/80 hover:bg-red-500 text-white font-bold text-xs px-3.5 py-2 rounded-xl cursor-pointer shrink-0">
                         Resetovat
@@ -731,7 +731,7 @@
                 </div>
 
                 <button id="settings-back-btn" onclick="openMenuSection('root')" class="w-full bg-white/10 hover:bg-white/15 text-white/90 text-sm font-semibold py-2.5 rounded-xl cursor-pointer">
-                    â† ZpÄ›t do menu
+                    ← Zpět do menu
                 </button>
             </div>
 
@@ -739,64 +739,64 @@
             <div id="menu-section-profile" class="hidden space-y-3 max-h-[68vh] overflow-y-auto pr-1">
                 <div class="bg-white/5 border border-white/15 rounded-2xl p-4 space-y-3">
                     <div>
-                        <div id="settings-profile-label" class="font-bold text-base">đźŞŞ Profil hrĂˇÄŤe</div>
-                        <div id="settings-profile-desc" class="text-xs text-white/65">VlastnĂ­ pĹ™ezdĂ­vka a avatar u stolu</div>
+                        <div id="settings-profile-label" class="font-bold text-base">🪪 Profil hráče</div>
+                        <div id="settings-profile-desc" class="text-xs text-white/65">Vlastní přezdívka a avatar u stolu</div>
                     </div>
-                    <input id="player-nickname-input" type="text" maxlength="16" oninput="updatePlayerProfile()" placeholder="Tvoje pĹ™ezdĂ­vka..." class="w-full bg-black/40 border border-white/15 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400">
+                    <input id="player-nickname-input" type="text" maxlength="16" oninput="updatePlayerProfile()" placeholder="Tvoje přezdívka..." class="w-full bg-black/40 border border-white/15 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400">
                     <div id="avatar-selector" class="flex flex-wrap gap-2"></div>
                 </div>
 
                 <div class="bg-white/5 border border-white/15 rounded-2xl p-4 space-y-2.5">
                     <div>
-                        <div id="profile-table-theme-label" class="font-bold text-base">đźź© Barva stolu</div>
-                        <div id="profile-table-theme-desc" class="text-xs text-white/65">Vyber si barvu hernĂ­ho plĂˇtna</div>
+                        <div id="profile-table-theme-label" class="font-bold text-base">🟩 Barva stolu</div>
+                        <div id="profile-table-theme-desc" class="text-xs text-white/65">Vyber si barvu herního plátna</div>
                     </div>
                     <div class="grid grid-cols-3 gap-2">
-                        <button type="button" data-table="green" onclick="setTableTheme('green')" class="table-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-amber-400 bg-amber-500/20 cursor-pointer"><span class="w-8 h-8 rounded-full border border-white/30" style="background: radial-gradient(circle, #1e5631 0%, #0f381e 100%);"></span><span id="table-green-label" class="text-[11px] font-bold">ZelenĂˇ</span></button>
-                        <button type="button" data-table="blue" onclick="setTableTheme('blue')" class="table-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-8 h-8 rounded-full border border-white/30" style="background: radial-gradient(circle, #1e3a5f 0%, #0f1f36 100%);"></span><span id="table-blue-label" class="text-[11px] font-bold">ModrĂˇ</span></button>
-                        <button type="button" data-table="burgundy" onclick="setTableTheme('burgundy')" class="table-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-8 h-8 rounded-full border border-white/30" style="background: radial-gradient(circle, #5c1a28 0%, #2d0b12 100%);"></span><span id="table-burgundy-label" class="text-[11px] font-bold">VĂ­novĂˇ</span></button>
-                        <button type="button" data-premium="1" data-table="hearts" onclick="setTableTheme('hearts')" class="table-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center text-xl text-red-300" style="background: radial-gradient(circle, #7f1d1d 0%, #2d0b12 100%);">â™Ą</span><span id="table-hearts-label" class="text-[11px] font-bold">SrdĂ­ÄŤka</span></button>
+                        <button type="button" data-table="green" onclick="setTableTheme('green')" class="table-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-amber-400 bg-amber-500/20 cursor-pointer"><span class="w-8 h-8 rounded-full border border-white/30" style="background: radial-gradient(circle, #1e5631 0%, #0f381e 100%);"></span><span id="table-green-label" class="text-[11px] font-bold">Zelená</span></button>
+                        <button type="button" data-table="blue" onclick="setTableTheme('blue')" class="table-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-8 h-8 rounded-full border border-white/30" style="background: radial-gradient(circle, #1e3a5f 0%, #0f1f36 100%);"></span><span id="table-blue-label" class="text-[11px] font-bold">Modrá</span></button>
+                        <button type="button" data-table="burgundy" onclick="setTableTheme('burgundy')" class="table-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-8 h-8 rounded-full border border-white/30" style="background: radial-gradient(circle, #5c1a28 0%, #2d0b12 100%);"></span><span id="table-burgundy-label" class="text-[11px] font-bold">Vínová</span></button>
+                        <button type="button" data-premium="1" data-table="hearts" onclick="setTableTheme('hearts')" class="table-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center text-xl text-red-300" style="background: radial-gradient(circle, #7f1d1d 0%, #2d0b12 100%);">♥</span><span id="table-hearts-label" class="text-[11px] font-bold">Srdíčka</span></button>
                         <button type="button" data-premium="1" data-table="67" onclick="setTableTheme('67')" class="table-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center text-xs text-amber-200 font-black" style="background: radial-gradient(circle, #78350f 0%, #1c1917 100%);">67</span><span id="table-67-label" class="text-[11px] font-bold">67</span></button>
-                        <button type="button" data-premium="1" data-table="animals" onclick="setTableTheme('animals')" class="table-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center text-xl" style="background: radial-gradient(circle, #065f46 0%, #022c22 100%);">đź¦Š</span><span id="table-animals-label" class="text-[11px] font-bold">ZvĂ­Ĺ™Ăˇtka</span></button>
-                        <button type="button" data-premium="1" data-table="beer" onclick="setTableTheme('beer')" class="table-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center text-xl" style="background: linear-gradient(135deg,#7c3f12,#451a03);">đźŤş</span><span id="table-beer-label" class="text-[11px] font-bold">PivnĂ­ stĹŻl</span></button>
+                        <button type="button" data-premium="1" data-table="animals" onclick="setTableTheme('animals')" class="table-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center text-xl" style="background: radial-gradient(circle, #065f46 0%, #022c22 100%);">🦊</span><span id="table-animals-label" class="text-[11px] font-bold">Zvířátka</span></button>
+                        <button type="button" data-premium="1" data-table="beer" onclick="setTableTheme('beer')" class="table-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center text-xl" style="background: linear-gradient(135deg,#7c3f12,#451a03);">🍺</span><span id="table-beer-label" class="text-[11px] font-bold">Pivní stůl</span></button>
                         <button type="button" data-premium="1" data-table="retro" onclick="setTableTheme('retro')" class="table-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center text-xs font-black" style="background: linear-gradient(135deg,#ec4899,#38bdf8,#111827);">80s</span><span id="table-retro-label" class="text-[11px] font-bold">Retro</span></button>
                         <button type="button" data-premium="1" data-table="rainbow" onclick="setTableTheme('rainbow')" class="table-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-8 h-8 rounded-full border border-white/30" style="background: linear-gradient(135deg,#ef4444,#f59e0b,#22c55e,#38bdf8,#a855f7);"></span><span id="table-rainbow-label" class="text-[11px] font-bold">Duha</span></button>
-                        <button type="button" data-premium="1" data-table="blackwood" onclick="setTableTheme('blackwood')" class="table-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-8 h-8 rounded-full border border-white/30" style="background: linear-gradient(135deg,#18181b,#09090b,#27272a);"></span><span id="table-blackwood-label" class="text-[11px] font-bold">ÄŚernĂ© dĹ™evo</span></button>
-                        <button type="button" data-premium="1" data-table="brownwood" onclick="setTableTheme('brownwood')" class="table-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-8 h-8 rounded-full border border-white/30" style="background: linear-gradient(135deg,#8a4b24,#4a2817,#24140c);"></span><span id="table-brownwood-label" class="text-[11px] font-bold">HnÄ›dĂ© dĹ™evo</span></button>
-                        <button type="button" data-premium="1" data-table="glass" onclick="setTableTheme('glass')" class="table-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center text-xl" style="background: linear-gradient(135deg,rgba(56,189,248,.7),rgba(99,102,241,.25),#0f172a);">đź’Ž</span><span id="table-glass-label" class="text-[11px] font-bold">SklenÄ›nĂ˝ stĹŻl</span></button>
-                        <button type="button" data-premium="1" data-table="minecraft" onclick="setTableTheme('minecraft')" class="table-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center text-xl" style="background: linear-gradient(135deg,#22c55e 0 46%,#78350f 46% 100%);">â›Ź</span><span id="table-minecraft-label" class="text-[11px] font-bold">Minecraft</span></button>
-                        <button type="button" data-premium="1" data-table="roblox" onclick="setTableTheme('roblox')" class="table-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center text-xl" style="background: linear-gradient(135deg,#dc2626,#111827,#2563eb);">đźźĄ</span><span id="table-roblox-label" class="text-[11px] font-bold">Roblox</span></button>
-                        <button type="button" data-premium="1" data-table="fortnite" onclick="setTableTheme('fortnite')" class="table-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center text-xl" style="background: linear-gradient(135deg,#312e81,#7c3aed,#0ea5e9);">âšˇ</span><span id="table-fortnite-label" class="text-[11px] font-bold">Fortnite</span></button>
-                        <button type="button" data-premium="1" data-table="lol" onclick="setTableTheme('lol')" class="table-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center text-xl" style="background: linear-gradient(135deg,#0f172a,#0e7490,#422006);">âš”ď¸Ź</span><span id="table-lol-label" class="text-[11px] font-bold">League of Legends</span></button>
+                        <button type="button" data-premium="1" data-table="blackwood" onclick="setTableTheme('blackwood')" class="table-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-8 h-8 rounded-full border border-white/30" style="background: linear-gradient(135deg,#18181b,#09090b,#27272a);"></span><span id="table-blackwood-label" class="text-[11px] font-bold">Černé dřevo</span></button>
+                        <button type="button" data-premium="1" data-table="brownwood" onclick="setTableTheme('brownwood')" class="table-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-8 h-8 rounded-full border border-white/30" style="background: linear-gradient(135deg,#8a4b24,#4a2817,#24140c);"></span><span id="table-brownwood-label" class="text-[11px] font-bold">Hnědé dřevo</span></button>
+                        <button type="button" data-premium="1" data-table="glass" onclick="setTableTheme('glass')" class="table-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center text-xl" style="background: linear-gradient(135deg,rgba(56,189,248,.7),rgba(99,102,241,.25),#0f172a);">💎</span><span id="table-glass-label" class="text-[11px] font-bold">Skleněný stůl</span></button>
+                        <button type="button" data-premium="1" data-table="minecraft" onclick="setTableTheme('minecraft')" class="table-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center text-xl" style="background: linear-gradient(135deg,#22c55e 0 46%,#78350f 46% 100%);">⛏</span><span id="table-minecraft-label" class="text-[11px] font-bold">Minecraft</span></button>
+                        <button type="button" data-premium="1" data-table="roblox" onclick="setTableTheme('roblox')" class="table-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center text-xl" style="background: linear-gradient(135deg,#dc2626,#111827,#2563eb);">🟥</span><span id="table-roblox-label" class="text-[11px] font-bold">Roblox</span></button>
+                        <button type="button" data-premium="1" data-table="fortnite" onclick="setTableTheme('fortnite')" class="table-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center text-xl" style="background: linear-gradient(135deg,#312e81,#7c3aed,#0ea5e9);">⚡</span><span id="table-fortnite-label" class="text-[11px] font-bold">Fortnite</span></button>
+                        <button type="button" data-premium="1" data-table="lol" onclick="setTableTheme('lol')" class="table-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center text-xl" style="background: linear-gradient(135deg,#0f172a,#0e7490,#422006);">⚔️</span><span id="table-lol-label" class="text-[11px] font-bold">League of Legends</span></button>
                     </div>
                     <div id="table-premium-feedback" class="text-xs text-amber-300 min-h-[16px]"></div>
                 </div>
 
                 <div class="bg-white/5 border border-white/15 rounded-2xl p-4 space-y-2.5">
                     <div>
-                        <div id="profile-deck-theme-label" class="font-bold text-base">đź‚  ZadnĂ­ strana karet</div>
-                        <div id="profile-deck-theme-desc" class="text-xs text-white/65">Vyber si barvu rubu balĂ­ÄŤku</div>
+                        <div id="profile-deck-theme-label" class="font-bold text-base">🂠 Zadní strana karet</div>
+                        <div id="profile-deck-theme-desc" class="text-xs text-white/65">Vyber si barvu rubu balíčku</div>
                     </div>
                     <div class="grid grid-cols-3 gap-2">
-                        <button type="button" data-deck="red" onclick="setDeckTheme('red')" class="deck-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-amber-400 bg-amber-500/20 cursor-pointer"><span class="w-7 h-10 rounded-md border-2 border-[#f5e6c8]" style="background: radial-gradient(circle,#9b2226,#6b1115);"></span><span id="deck-red-label" class="text-[11px] font-bold">ÄŚervenĂˇ</span></button>
-                        <button type="button" data-deck="blue" onclick="setDeckTheme('blue')" class="deck-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-7 h-10 rounded-md border-2 border-[#f5e6c8]" style="background: radial-gradient(circle,#1d4ed8,#172554);"></span><span id="deck-blue-label" class="text-[11px] font-bold">ModrĂˇ</span></button>
+                        <button type="button" data-deck="red" onclick="setDeckTheme('red')" class="deck-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-amber-400 bg-amber-500/20 cursor-pointer"><span class="w-7 h-10 rounded-md border-2 border-[#f5e6c8]" style="background: radial-gradient(circle,#9b2226,#6b1115);"></span><span id="deck-red-label" class="text-[11px] font-bold">Červená</span></button>
+                        <button type="button" data-deck="blue" onclick="setDeckTheme('blue')" class="deck-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-7 h-10 rounded-md border-2 border-[#f5e6c8]" style="background: radial-gradient(circle,#1d4ed8,#172554);"></span><span id="deck-blue-label" class="text-[11px] font-bold">Modrá</span></button>
                         <button type="button" data-deck="emerald" onclick="setDeckTheme('emerald')" class="deck-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-7 h-10 rounded-md border-2 border-[#f5e6c8]" style="background: radial-gradient(circle,#047857,#022c22);"></span><span id="deck-emerald-label" class="text-[11px] font-bold">Smaragd</span></button>
                         <button type="button" data-premium="1" data-deck="67" onclick="setDeckTheme('67')" class="deck-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-7 h-10 rounded-md border-2 border-[#f5e6c8] flex items-center justify-center text-xs text-amber-200 font-black" style="background: radial-gradient(circle,#f59e0b,#78350f);">67</span><span id="deck-67-label" class="text-[11px] font-bold">67</span></button>
-                        <button type="button" data-premium="1" data-deck="animals" onclick="setDeckTheme('animals')" class="deck-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-7 h-10 rounded-md border-2 border-[#f5e6c8] flex items-center justify-center text-lg" style="background: radial-gradient(circle,#059669,#064e3b);">đź¦Š</span><span id="deck-animals-label" class="text-[11px] font-bold">ZvĂ­Ĺ™Ăˇtka</span></button>
-                        <button type="button" data-premium="1" data-deck="beer" onclick="setDeckTheme('beer')" class="deck-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-7 h-10 rounded-md border-2 border-[#f5e6c8] flex items-center justify-center text-lg" style="background: linear-gradient(#fbbf24,#92400e,#451a03);">đźŤş</span><span id="deck-beer-label" class="text-[11px] font-bold">Pivo</span></button>
+                        <button type="button" data-premium="1" data-deck="animals" onclick="setDeckTheme('animals')" class="deck-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-7 h-10 rounded-md border-2 border-[#f5e6c8] flex items-center justify-center text-lg" style="background: radial-gradient(circle,#059669,#064e3b);">🦊</span><span id="deck-animals-label" class="text-[11px] font-bold">Zvířátka</span></button>
+                        <button type="button" data-premium="1" data-deck="beer" onclick="setDeckTheme('beer')" class="deck-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-7 h-10 rounded-md border-2 border-[#f5e6c8] flex items-center justify-center text-lg" style="background: linear-gradient(#fbbf24,#92400e,#451a03);">🍺</span><span id="deck-beer-label" class="text-[11px] font-bold">Pivo</span></button>
                         <button type="button" data-premium="1" data-deck="retro" onclick="setDeckTheme('retro')" class="deck-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-7 h-10 rounded-md border-2 border-[#f5e6c8] flex items-center justify-center text-[8px] font-black" style="background: repeating-linear-gradient(45deg,#ec4899 0 6px,#38bdf8 6px 12px,#111827 12px 18px);">RETRO</span><span id="deck-retro-label" class="text-[11px] font-bold">Retro</span></button>
                         <button type="button" data-premium="1" data-deck="rainbow" onclick="setDeckTheme('rainbow')" class="deck-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-7 h-10 rounded-md border-2 border-[#f5e6c8]" style="background: conic-gradient(#ef4444,#f59e0b,#22c55e,#38bdf8,#6366f1,#a855f7,#ef4444);"></span><span id="deck-rainbow-label" class="text-[11px] font-bold">Duha</span></button>
                         <button type="button" data-premium="1" data-deck="gold" onclick="setDeckTheme('gold')" class="deck-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-7 h-10 rounded-md border-2 border-[#f5e6c8] flex items-center justify-center text-[8px] font-black text-amber-950" style="background: radial-gradient(circle,#fde68a,#f59e0b,#92400e);">GOLD</span><span id="deck-gold-label" class="text-[11px] font-bold">Zlato</span></button>
-                        <button type="button" data-premium="1" data-deck="diamonds" onclick="setDeckTheme('diamonds')" class="deck-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-7 h-10 rounded-md border-2 border-[#f5e6c8] flex items-center justify-center text-xl text-sky-100" style="background: radial-gradient(circle,#bae6fd,#0ea5e9,#1e3a8a);">â™¦</span><span id="deck-diamonds-label" class="text-[11px] font-bold">Diamanty</span></button>
-                        <button type="button" data-premium="1" data-deck="pickaxe" onclick="setDeckTheme('pickaxe')" class="deck-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-7 h-10 rounded-md border-2 border-[#f5e6c8] flex items-center justify-center text-xl" style="background: radial-gradient(circle,#e5e7eb,#64748b,#111827);">â›Ź</span><span id="deck-pickaxe-label" class="text-[11px] font-bold">DiamantovĂ˝ krumpĂˇÄŤ</span></button>
+                        <button type="button" data-premium="1" data-deck="diamonds" onclick="setDeckTheme('diamonds')" class="deck-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-7 h-10 rounded-md border-2 border-[#f5e6c8] flex items-center justify-center text-xl text-sky-100" style="background: radial-gradient(circle,#bae6fd,#0ea5e9,#1e3a8a);">♦</span><span id="deck-diamonds-label" class="text-[11px] font-bold">Diamanty</span></button>
+                        <button type="button" data-premium="1" data-deck="pickaxe" onclick="setDeckTheme('pickaxe')" class="deck-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-7 h-10 rounded-md border-2 border-[#f5e6c8] flex items-center justify-center text-xl" style="background: radial-gradient(circle,#e5e7eb,#64748b,#111827);">⛏</span><span id="deck-pickaxe-label" class="text-[11px] font-bold">Diamantový krumpáč</span></button>
                         <button type="button" data-premium="1" data-deck="grass" onclick="setDeckTheme('grass')" class="deck-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-7 h-10 rounded-md border-2 border-[#f5e6c8] flex items-center justify-center text-[8px] font-black" style="background: linear-gradient(#22c55e 0 32%,#7c3f12 32% 100%);">GRASS</span><span id="deck-grass-label" class="text-[11px] font-bold">Grass block</span></button>
-                        <button type="button" data-premium="1" data-deck="poro" onclick="setDeckTheme('poro')" class="deck-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-7 h-10 rounded-md border-2 border-[#f5e6c8] flex items-center justify-center text-lg" style="background: radial-gradient(circle,#e0f2fe,#93c5fd,#1e3a8a);">đź»</span><span id="deck-poro-label" class="text-[11px] font-bold">Poro</span></button>
+                        <button type="button" data-premium="1" data-deck="poro" onclick="setDeckTheme('poro')" class="deck-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-7 h-10 rounded-md border-2 border-[#f5e6c8] flex items-center justify-center text-lg" style="background: radial-gradient(circle,#e0f2fe,#93c5fd,#1e3a8a);">🐻</span><span id="deck-poro-label" class="text-[11px] font-bold">Poro</span></button>
                     </div>
                     <div id="deck-premium-feedback" class="text-xs text-amber-300 min-h-[16px]"></div>
                 </div>
 
                 <button id="profile-back-btn" onclick="openMenuSection('root')" class="w-full bg-white/10 hover:bg-white/15 text-white/90 text-sm font-semibold py-2.5 rounded-xl cursor-pointer">
-                    â† ZpÄ›t do menu
+                    ← Zpět do menu
                 </button>
             </div>
 
@@ -804,47 +804,47 @@
             <div id="menu-section-rules" class="hidden space-y-3">
                 <div id="rules-content" class="bg-white/5 border border-white/15 rounded-2xl p-4 text-xs sm:text-sm text-white/85 space-y-3 max-h-[58vh] overflow-y-auto leading-relaxed">
                     <div>
-                        <div class="font-bold text-amber-300 mb-1">1. CĂ­l hry</div>
-                        <p>Zbav se vĹˇech karet v ruce dĹ™Ă­ve neĹľ soupeĹ™i. Kdo vyloĹľĂ­ poslednĂ­ kartu, vyhrĂˇvĂˇ partii.</p>
+                        <div class="font-bold text-amber-300 mb-1">1. Cíl hry</div>
+                        <p>Zbav se všech karet v ruce dříve než soupeři. Kdo vyloží poslední kartu, vyhrává partii.</p>
                     </div>
                     <div>
-                        <div class="font-bold text-amber-300 mb-1">2. ZĂˇkladnĂ­ tah</div>
-                        <p>Na vrchnĂ­ kartu odklĂˇdacĂ­ hromĂˇdky mĹŻĹľeĹˇ poloĹľit kartu se stejnou <strong>barvou</strong> (nebo aktivnÄ› zvolenou barvou) nebo stejnou <strong>hodnotou</strong>. Pokud nemĹŻĹľeĹˇ nebo nechceĹˇ hrĂˇt, lĂ­zneĹˇ si 1 kartu z balĂ­ÄŤku a tah pĹ™echĂˇzĂ­ na dalĹˇĂ­ho hrĂˇÄŤe.</p>
+                        <div class="font-bold text-amber-300 mb-1">2. Základní tah</div>
+                        <p>Na vrchní kartu odkládací hromádky můžeš položit kartu se stejnou <strong>barvou</strong> (nebo aktivně zvolenou barvou) nebo stejnou <strong>hodnotou</strong>. Pokud nemůžeš nebo nechceš hrát, lízneš si 1 kartu z balíčku a tah přechází na dalšího hráče.</p>
                     </div>
                     <div>
-                        <div class="font-bold text-amber-300 mb-1">3. SpeciĂˇlnĂ­ karty</div>
+                        <div class="font-bold text-amber-300 mb-1">3. Speciální karty</div>
                         <ul class="list-disc list-inside space-y-1">
-                            <li><strong>7 (Sedma)</strong> â€“ dalĹˇĂ­ hrĂˇÄŤ si lĂ­Ĺľe <strong>+2 karty</strong>. Trest lze pĹ™ebĂ­t dalĹˇĂ­ sedmiÄŤkou a souÄŤet se sÄŤĂ­tĂˇ (+2, +4, +6â€¦).</li>
-                            <li><strong>A (Eso)</strong> â€“ dalĹˇĂ­ hrĂˇÄŤ <strong>stojĂ­ kolo</strong>. Lze pĹ™ebĂ­t dalĹˇĂ­m Esem, jinak musĂ­Ĺˇ pouĹľĂ­t tlaÄŤĂ­tko <em>StojĂ­m kolo</em>.</li>
-                            <li><strong>Q (SvrĹˇek)</strong> â€“ ĹľolĂ­k, kterĂ˝m mĹŻĹľeĹˇ <strong>zmÄ›nit barvu</strong> (vÄŤetnÄ› pĹ™ebitĂ­ jinĂ© karty). Na vĂ˝bÄ›r mĂˇĹˇ 5 sekund, jinak se SvrĹˇek vracĂ­ do ruky.</li>
+                            <li><strong>7 (Sedma)</strong> – další hráč si líže <strong>+2 karty</strong>. Trest lze přebít další sedmičkou a součet se sčítá (+2, +4, +6…).</li>
+                            <li><strong>A (Eso)</strong> – další hráč <strong>stojí kolo</strong>. Lze přebít dalším Esem, jinak musíš použít tlačítko <em>Stojím kolo</em>.</li>
+                            <li><strong>Q (Svršek)</strong> – žolík, kterým můžeš <strong>změnit barvu</strong> (včetně přebití jiné karty). Na výběr máš 5 sekund, jinak se Svršek vrací do ruky.</li>
                         </ul>
                     </div>
                     <div>
-                        <div class="font-bold text-amber-300 mb-1">4. BalĂ­ÄŤek a ÄŤas na tah</div>
-                        <p>Hraje se s 32 kartami (4 na zaÄŤĂˇtku). Na tah mĂˇĹˇ <strong>15 sekund</strong> â€” pokud ÄŤas vyprĹˇĂ­, poÄŤĂ­taÄŤ automaticky zahraje za tebe.</p>
+                        <div class="font-bold text-amber-300 mb-1">4. Balíček a čas na tah</div>
+                        <p>Hraje se s 32 kartami (4 na začátku). Na tah máš <strong>15 sekund</strong> — pokud čas vyprší, počítač automaticky zahraje za tebe.</p>
                     </div>
                 </div>
 
                 <button id="rules-back-btn" onclick="openMenuSection('root')" class="w-full bg-white/10 hover:bg-white/15 text-white/90 text-sm font-semibold py-2.5 rounded-xl cursor-pointer">
-                    â† ZpÄ›t do menu
+                    ← Zpět do menu
                 </button>
             </div>
 
             <!-- Podmenu: Podpora -->
             <div id="menu-section-support" class="hidden space-y-3">
                 <div class="bg-white/5 border border-white/15 rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 text-center">
-                    <div id="support-kofi-title" class="font-bold text-sm text-amber-300">Podpora tvĹŻrce (Ko-fi)</div>
+                    <div id="support-kofi-title" class="font-bold text-sm text-amber-300">Podpora tvůrce (Ko-fi)</div>
                     <p id="support-kofi-desc" class="text-xs text-white/75 max-w-xs">
-                        LĂ­bĂ­ se ti hra? MĹŻĹľeĹˇ mÄ› dobrovolnÄ› podpoĹ™it na Ko-fi.
+                        Líbí se ti hra? Můžeš mě dobrovolně podpořit na Ko-fi.
                     </p>
                     <a id="support-kofi-btn" href="https://ko-fi.com/deevyx" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[#ff5e5b] hover:bg-[#ff4742] text-white font-extrabold text-sm px-5 py-2.5 rounded-full shadow-lg transition transform hover:scale-105 cursor-pointer">
-                        <span>â•</span>
-                        <span id="support-kofi-btn-label">PodpoĹ™it na Ko-fi</span>
+                        <span>☕</span>
+                        <span id="support-kofi-btn-label">Podpořit na Ko-fi</span>
                     </a>
                 </div>
                 <div class="bg-white/5 border border-white/15 rounded-2xl p-4 space-y-2">
-                    <div id="support-form-title" class="font-bold text-sm">NahlĂˇsit problĂ©m / nĂˇpad</div>
-                    <textarea id="support-note" rows="2" placeholder="PopiĹˇ chybu nebo nĂˇvrh..." class="w-full bg-black/40 border border-white/15 rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-amber-400"></textarea>
+                    <div id="support-form-title" class="font-bold text-sm">Nahlásit problém / nápad</div>
+                    <textarea id="support-note" rows="2" placeholder="Popiš chybu nebo návrh..." class="w-full bg-black/40 border border-white/15 rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-amber-400"></textarea>
                     <div class="flex items-center justify-between">
                         <span id="support-feedback" class="text-xs text-emerald-300"></span>
                         <button id="support-submit-btn" onclick="submitSupportNote()" class="bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-xs px-4 py-1.5 rounded-lg cursor-pointer">
@@ -854,38 +854,38 @@
                 </div>
 
                 <div class="bg-black/30 border border-white/10 rounded-xl px-4 py-2.5 flex items-center justify-between text-[11px] text-white/60">
-                    <span id="support-version-label">Verze sestavenĂ­</span>
+                    <span id="support-version-label">Verze sestavení</span>
                     <span class="font-mono text-amber-300/90">v0.9.0-beta</span>
                 </div>
 
                 <button id="support-back-btn" onclick="openMenuSection('root')" class="w-full bg-white/10 hover:bg-white/15 text-white/90 text-sm font-semibold py-2.5 rounded-xl cursor-pointer">
-                    â† ZpÄ›t do menu
+                    ← Zpět do menu
                 </button>
             </div>
 
-            <!-- PatiÄŤka menu: Kredit / verze -->
+            <!-- Patička menu: Kredit / verze -->
             <div class="mt-5 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-white/45">
-                <span id="menu-footer-credit">PrĹˇĂ­ â€˘ Prototyp</span>
+                <span id="menu-footer-credit">Prší • Prototyp</span>
                 <span id="menu-footer-version" class="font-mono">v0.9.0-beta (build 2026.12)</span>
             </div>
         </div>
     </div>
 
-    <!-- ModĂˇlnĂ­ okno pro prvnĂ­ vĂ˝bÄ›r jazyka -->
+    <!-- Modální okno pro první výběr jazyka -->
     <div id="language-picker-modal" class="fixed inset-0 bg-black/85 flex items-center justify-center z-[2000] backdrop-blur-sm p-4" style="display: flex;">
         <div class="menu-panel rounded-3xl p-7 w-full max-w-xl text-center text-white space-y-6">
             <div>
-                <p class="text-xs uppercase tracking-widest text-amber-400 font-semibold mb-1">PRĹ ĂŤ</p>
+                <p class="text-xs uppercase tracking-widest text-amber-400 font-semibold mb-1">PRŠÍ</p>
                 <h2 class="text-3xl font-black tracking-tight">Language / Jazyk</h2>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <button type="button" onclick="selectInitialLanguage('cs')" class="menu-tile bg-white/5 hover:bg-amber-500/20 border-2 border-amber-400/50 rounded-2xl p-6 flex flex-col items-center gap-2 cursor-pointer">
-                    <span class="text-3xl">đź‡¨đź‡ż</span>
-                    <span class="text-xl font-extrabold">ÄŚeĹˇtina</span>
-                    <span class="text-xs text-white/65">PokraÄŤovat v ÄŤeĹˇtinÄ›</span>
+                    <span class="text-3xl">🇨🇿</span>
+                    <span class="text-xl font-extrabold">Čeština</span>
+                    <span class="text-xs text-white/65">Pokračovat v češtině</span>
                 </button>
                 <button type="button" onclick="selectInitialLanguage('en')" class="menu-tile bg-white/5 hover:bg-amber-500/20 border-2 border-amber-400/50 rounded-2xl p-6 flex flex-col items-center gap-2 cursor-pointer">
-                    <span class="text-3xl">đź‡¬đź‡§</span>
+                    <span class="text-3xl">🇬🇧</span>
                     <span class="text-xl font-extrabold">English</span>
                     <span class="text-xs text-white/65">Continue in English</span>
                 </button>
@@ -893,23 +893,23 @@
         </div>
     </div>
 
-    <!-- ModĂˇlnĂ­ okno pro ĂşvodnĂ­ nastavenĂ­ profilu (pĹ™i prvnĂ­m spuĹˇtÄ›nĂ­ po vĂ˝bÄ›ru jazyka) -->
+    <!-- Modální okno pro úvodní nastavení profilu (při prvním spuštění po výběru jazyka) -->
     <div id="onboarding-profile-modal" class="hidden fixed inset-0 bg-black/85 flex items-center justify-center z-[1950] backdrop-blur-sm p-4">
         <div class="menu-panel rounded-3xl p-6 sm:p-7 w-full max-w-lg text-center text-white space-y-5">
             <div>
-                <p id="onboard-subtitle" class="text-xs uppercase tracking-widest text-amber-400 font-semibold mb-1">PRĹ ĂŤ</p>
-                <h2 id="onboard-title" class="text-2xl sm:text-3xl font-black tracking-tight">VytvoĹ™ si profil</h2>
-                <p id="onboard-desc" class="text-xs sm:text-sm text-white/75 mt-1">Zvol si pĹ™ezdĂ­vku a ikonku, pod kterou budeĹˇ hrĂˇt u stolu.</p>
+                <p id="onboard-subtitle" class="text-xs uppercase tracking-widest text-amber-400 font-semibold mb-1">PRŠÍ</p>
+                <h2 id="onboard-title" class="text-2xl sm:text-3xl font-black tracking-tight">Vytvoř si profil</h2>
+                <p id="onboard-desc" class="text-xs sm:text-sm text-white/75 mt-1">Zvol si přezdívku a ikonku, pod kterou budeš hrát u stolu.</p>
             </div>
 
             <div class="flex items-center justify-center gap-3 bg-black/35 border border-white/15 rounded-2xl p-3">
-                <span id="onboard-preview-avatar" class="text-3xl">đź§‘</span>
+                <span id="onboard-preview-avatar" class="text-3xl">🧑</span>
                 <span id="onboard-preview-nick" class="text-lg font-extrabold text-amber-300">Ty</span>
             </div>
 
             <div class="text-left space-y-2">
-                <label for="onboard-nickname-input" id="onboard-nick-label" class="text-xs font-bold uppercase tracking-wider text-white/70">PĹ™ezdĂ­vka</label>
-                <input id="onboard-nickname-input" type="text" maxlength="16" oninput="syncOnboardingNick(this.value)" placeholder="Tvoje pĹ™ezdĂ­vka..." class="w-full bg-black/45 border border-white/20 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400">
+                <label for="onboard-nickname-input" id="onboard-nick-label" class="text-xs font-bold uppercase tracking-wider text-white/70">Přezdívka</label>
+                <input id="onboard-nickname-input" type="text" maxlength="16" oninput="syncOnboardingNick(this.value)" placeholder="Tvoje přezdívka..." class="w-full bg-black/45 border border-white/20 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400">
             </div>
 
             <div class="text-left space-y-2">
@@ -918,41 +918,41 @@
             </div>
 
             <button id="onboard-continue-btn" type="button" onclick="completeOnboardingProfile()" class="w-full bg-amber-500 hover:bg-amber-400 text-stone-950 font-extrabold py-3 px-5 rounded-2xl text-sm shadow-lg transition transform hover:scale-[1.02] cursor-pointer">
-                PokraÄŤovat do menu â€ş
+                Pokračovat do menu ›
             </button>
         </div>
     </div>
 
-    <!-- ModĂˇlnĂ­ okno pro potvrzenĂ­ novĂ© hry -->
+    <!-- Modální okno pro potvrzení nové hry -->
     <div id="restart-confirm-modal" class="hidden fixed inset-0 bg-black/75 flex items-center justify-center z-[1500] backdrop-blur-sm p-4">
         <div class="bg-stone-900 border-2 border-amber-500 rounded-2xl p-6 text-center shadow-2xl max-w-sm w-full mx-4 space-y-4">
-            <div class="text-3xl">đź”„</div>
-            <h2 id="restart-confirm-title" class="text-xl font-extrabold text-amber-300">Opravdu zaÄŤĂ­t novou hru?</h2>
+            <div class="text-3xl">🔄</div>
+            <h2 id="restart-confirm-title" class="text-xl font-extrabold text-amber-300">Opravdu začít novou hru?</h2>
             <p id="restart-confirm-desc" class="text-xs sm:text-sm text-white/80 leading-relaxed">
-                AktuĂˇlnĂ­ rozehranĂˇ partie a vĹˇechny karty v ruce budou ztraceny.
+                Aktuální rozehraná partie a všechny karty v ruce budou ztraceny.
             </p>
             <div class="grid grid-cols-2 gap-3 pt-1">
                 <button id="restart-cancel-btn" type="button" onclick="closeRestartConfirm()" class="bg-white/10 hover:bg-white/20 text-white font-bold py-2.5 px-4 rounded-xl text-sm cursor-pointer">
-                    ZruĹˇit
+                    Zrušit
                 </button>
                 <button id="restart-confirm-btn" type="button" onclick="confirmRestartGame()" class="bg-amber-500 hover:bg-amber-400 text-stone-950 font-extrabold py-2.5 px-4 rounded-xl text-sm cursor-pointer">
-                    NovĂˇ hra
+                    Nová hra
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- ModĂˇlnĂ­ okno pro potvrzenĂ­ resetu statistik a nastavenĂ­ -->
+    <!-- Modální okno pro potvrzení resetu statistik a nastavení -->
     <div id="reset-confirm-modal" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-[1600] backdrop-blur-sm p-4">
         <div class="bg-stone-900 border-2 border-red-500 rounded-2xl p-6 text-center shadow-2xl max-w-sm w-full mx-4 space-y-4">
-            <div class="text-3xl">đź—‘ď¸Ź</div>
-            <h2 id="reset-confirm-title" class="text-xl font-extrabold text-red-300">Resetovat vĹˇe?</h2>
+            <div class="text-3xl">🗑️</div>
+            <h2 id="reset-confirm-title" class="text-xl font-extrabold text-red-300">Resetovat vše?</h2>
             <p id="reset-confirm-desc" class="text-xs sm:text-sm text-white/80 leading-relaxed">
-                Opravdu chceĹˇ smazat vĹˇechny uloĹľenĂ© statistiky, pĹ™ezdĂ­vku i nastavenĂ­?
+                Opravdu chceš smazat všechny uložené statistiky, přezdívku i nastavení?
             </p>
             <div class="grid grid-cols-2 gap-3 pt-1">
                 <button id="reset-cancel-btn" type="button" onclick="closeResetConfirm()" class="bg-white/10 hover:bg-white/20 text-white font-bold py-2.5 px-4 rounded-xl text-sm cursor-pointer">
-                    ZruĹˇit
+                    Zrušit
                 </button>
                 <button id="reset-confirm-action-btn" type="button" onclick="confirmResetAllStatsAndSettings()" class="bg-red-600 hover:bg-red-500 text-white font-extrabold py-2.5 px-4 rounded-xl text-sm cursor-pointer">
                     Resetovat
@@ -961,39 +961,39 @@
         </div>
     </div>
 
-    <!-- ModĂˇlnĂ­ okno pro vĂ˝bÄ›r barvy (SvrĹˇek) -->
+    <!-- Modální okno pro výběr barvy (Svršek) -->
     <div id="suit-modal" class="hidden fixed inset-x-0 top-10 sm:top-16 flex items-start justify-center z-50 pointer-events-none">
         <div class="bg-stone-900/95 border-2 border-amber-500 rounded-2xl p-5 text-center shadow-2xl max-w-sm w-full mx-4 pointer-events-auto backdrop-blur-sm">
             <h2 id="suit-modal-title" class="text-xl font-bold mb-1 text-amber-400">Zvol novou barvu!</h2>
             <p id="suit-modal-timer-text" class="text-xs text-white/80 mb-3">
-                ÄŚas na vĂ˝bÄ›r: <span id="suit-timer" class="font-bold text-amber-300">5</span> s (jinak se SvrĹˇek vrĂˇtĂ­)
+                Čas na výběr: <span id="suit-timer" class="font-bold text-amber-300">5</span> s (jinak se Svršek vrátí)
             </p>
             <div class="grid grid-cols-2 gap-3 mb-3">
                 <button id="suit-btn-srdce" onclick="chooseSuit('srdce')" class="bg-white hover:bg-red-50 text-red-600 font-bold py-3 rounded-xl text-xl shadow transition transform hover:scale-105 cursor-pointer">
-                    â™Ą Srdce
+                    ♥ Srdce
                 </button>
                 <button id="suit-btn-kule" onclick="chooseSuit('kule')" class="bg-white hover:bg-amber-50 text-amber-600 font-bold py-3 rounded-xl text-xl shadow transition transform hover:scale-105 cursor-pointer">
-                    â—Ź Kule
+                    ● Kule
                 </button>
                 <button id="suit-btn-listy" onclick="chooseSuit('listy')" class="bg-white hover:bg-green-50 text-green-700 font-bold py-3 rounded-xl text-xl shadow transition transform hover:scale-105 cursor-pointer">
-                    â™Ł Listy
+                    ♣ Listy
                 </button>
                 <button id="suit-btn-zaludy" onclick="chooseSuit('zaludy')" class="bg-white hover:bg-stone-200 text-stone-800 font-bold py-3 rounded-xl text-xl shadow transition transform hover:scale-105 cursor-pointer">
-                    â™  Ĺ˝aludy
+                    ♠ Žaludy
                 </button>
             </div>
             <button id="suit-cancel-btn" onclick="cancelQueenSelection()" class="w-full bg-white/10 hover:bg-white/20 text-white/90 text-xs font-medium py-2 rounded-lg transition cursor-pointer">
-                ZruĹˇit a vrĂˇtit SvrĹˇka
+                Zrušit a vrátit Svrška
             </button>
         </div>
     </div>
 
-    <!-- ModĂˇlnĂ­ okno pro hlasovĂˇnĂ­ o restartu -->
+    <!-- Modální okno pro hlasování o restartu -->
     <div id="restart-vote-modal" class="hidden fixed inset-0 bg-black/75 flex items-center justify-center z-[1600] backdrop-blur-sm p-4">
         <div class="bg-stone-900 border-2 border-amber-500 rounded-2xl p-6 text-center shadow-2xl max-w-sm w-full mx-4 space-y-4">
-            <div class="text-3xl">đź”„</div>
+            <div class="text-3xl">🔄</div>
             <h2 id="restart-vote-title" class="text-xl font-extrabold text-amber-300">Restartovat hru?</h2>
-            <p id="restart-vote-desc" class="text-sm text-white/80">PozvanĂ˝ hrĂˇÄŤ mĂˇ hlasovat.</p>
+            <p id="restart-vote-desc" class="text-sm text-white/80">Pozvaný hráč má hlasovat.</p>
             <div id="restart-vote-actions" class="grid grid-cols-2 gap-3">
                 <button id="restart-vote-no" type="button" onclick="respondRestartVote('no')" class="bg-white/10 hover:bg-white/20 text-white font-bold py-2.5 rounded-xl cursor-pointer">Ne</button>
                 <button id="restart-vote-yes" type="button" onclick="respondRestartVote('yes')" class="bg-amber-500 hover:bg-amber-400 text-stone-950 font-black py-2.5 rounded-xl cursor-pointer">Ano</button>
@@ -1001,7 +1001,7 @@
         </div>
     </div>
 
-    <!-- ModĂˇlnĂ­ okno pro konec kola a hlasovĂˇnĂ­ -->
+    <!-- Modální okno pro konec kola a hlasování -->
     <div id="gameover-modal" class="hidden fixed inset-0 bg-black/75 flex items-center justify-center z-50 backdrop-blur-sm p-4">
         <div class="bg-stone-900 border-2 border-emerald-500 rounded-2xl p-6 sm:p-8 text-center shadow-2xl max-w-md w-full mx-4 space-y-4">
             <h2 id="gameover-title" class="text-3xl font-extrabold"></h2>
@@ -1009,7 +1009,7 @@
 
             <div id="vote-panel" class="bg-black/40 border border-white/15 rounded-xl p-3 text-left space-y-2">
                 <div class="flex items-center justify-between text-xs font-bold text-amber-300">
-                    <span id="vote-heading">HlasovĂˇnĂ­ u stolu</span>
+                    <span id="vote-heading">Hlasování u stolu</span>
                     <span id="vote-tally"></span>
                 </div>
                 <div id="vote-list" class="space-y-1 text-xs text-white/85"></div>
@@ -1017,13 +1017,13 @@
 
             <div id="gameover-actions" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                 <button id="gameover-continue-btn" type="button" onclick="voteContinueGame()" class="bg-amber-500 hover:bg-amber-400 text-stone-950 font-extrabold py-3 px-4 rounded-full text-sm shadow-lg transition transform hover:scale-105 cursor-pointer">
-                    â–¶ HrĂˇt dĂˇl
+                    ▶ Hrát dál
                 </button>
                 <button id="gameover-restart-btn" type="button" onclick="voteNewGame()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 px-4 rounded-full text-sm shadow-lg transition transform hover:scale-105 cursor-pointer">
-                    đź”„ NovĂˇ hra
+                    🔄 Nová hra
                 </button>
                 <button id="gameover-menu-btn" type="button" onclick="goToMainMenuFromGameOver()" class="bg-white/10 hover:bg-white/20 text-white font-bold py-3 px-4 rounded-full text-sm shadow-lg transition transform hover:scale-105 cursor-pointer">
-                    â° Menu
+                    ☰ Menu
                 </button>
             </div>
         </div>
@@ -1038,7 +1038,7 @@
         };
 
         const BOT_NAMES = ['Michael', 'David', 'Martin'];
-        const AVATAR_LIST = ['đź§‘', 'đźŽ', 'đź¦Š', 'đźŽ©', 'đź‰', 'đź‘‘', 'đźş', 'đź¦', 'đźĽ', 'đź¸', 'đź§™', 'đźŽ˛'];
+        const AVATAR_LIST = ['🧑', '😎', '🦊', '🎩', '🐉', '👑', '🐺', '🦁', '🐼', '🐸', '🧙', '🎲'];
         const TURN_TIME_LIMIT = 15;
         const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mzegwadk';
 
@@ -1142,7 +1142,7 @@
             { id: 'srdce', name: 'Srdce', class: 'suit-srdce' },
             { id: 'kule', name: 'Kule', class: 'suit-kule' },
             { id: 'listy', name: 'Listy', class: 'suit-listy' },
-            { id: 'zaludy', name: 'Ĺ˝aludy', class: 'suit-zaludy' }
+            { id: 'zaludy', name: 'Žaludy', class: 'suit-zaludy' }
         ];
         const RANKS = ['7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
         const RANK_SHORT_BY_LANG = {
@@ -1150,18 +1150,18 @@
             en: { '7': '7', '8': '8', '9': '9', '10': '10', 'J': 'J', 'Q': 'Q', 'K': 'K', 'A': 'A' }
         };
         const RANK_LABELS_BY_LANG = {
-            cs: { '7': 'Sedma', '8': 'Osma', '9': 'DevĂ­tka', '10': 'DesĂ­tka', 'J': 'Spodek', 'Q': 'SvrĹˇek', 'K': 'KrĂˇl', 'A': 'Eso' },
+            cs: { '7': 'Sedma', '8': 'Osma', '9': 'Devítka', '10': 'Desítka', 'J': 'Spodek', 'Q': 'Svršek', 'K': 'Král', 'A': 'Eso' },
             en: { '7': 'Seven', '8': 'Eight', '9': 'Nine', '10': 'Ten', 'J': 'Jack', 'Q': 'Queen', 'K': 'King', 'A': 'Ace' }
         };
         const RANK_ACCUSATIVE_CS = {
-            '7': 'sedmu', '8': 'osmu', '9': 'devĂ­tku', '10': 'desĂ­tku',
-            'J': 'spodka', 'Q': 'svrĹˇka', 'K': 'krĂˇle', 'A': 'eso'
+            '7': 'sedmu', '8': 'osmu', '9': 'devítku', '10': 'desítku',
+            'J': 'spodka', 'Q': 'svrška', 'K': 'krále', 'A': 'eso'
         };
         const SUIT_NAMES_BY_LANG = {
-            cs: { srdce: 'Srdce', kule: 'Kule', listy: 'Listy', zaludy: 'Ĺ˝aludy' },
+            cs: { srdce: 'Srdce', kule: 'Kule', listy: 'Listy', zaludy: 'Žaludy' },
             en: { srdce: 'Hearts', kule: 'Bells', listy: 'Leaves', zaludy: 'Acorns' }
         };
-        const SUIT_ACCUSATIVE_CS = { srdce: 'srdce', kule: 'kule', listy: 'listy', zaludy: 'Ĺľaludy' };
+        const SUIT_ACCUSATIVE_CS = { srdce: 'srdce', kule: 'kule', listy: 'listy', zaludy: 'žaludy' };
 
         function getRankShort(rank) { return (RANK_SHORT_BY_LANG[currentLang] || RANK_SHORT_BY_LANG.cs)[rank] || rank; }
         function getRankLabel(rank) { return (RANK_LABELS_BY_LANG[currentLang] || RANK_LABELS_BY_LANG.cs)[rank] || rank; }
@@ -1305,7 +1305,7 @@
         let tableTheme = 'green';
         let deckTheme = 'red';
         let playerNickname = '';
-        let playerAvatar = 'đź§‘';
+        let playerAvatar = '🧑';
         let playerStats = { gamesPlayed: 0, wins1v1: 0, winsMulti: 0, winStreak: 0 };
         let roundRecorded = false;
         let players = [];
@@ -1345,88 +1345,88 @@
 
         const UI_TEXT = {
             cs: {
-                bot: 'PoÄŤĂ­taÄŤ', player: 'Ty', deck: 'BalĂ­ÄŤek', deckTitle: 'LĂ­znout kartu',
-                restart: 'đź”„ NovĂˇ hra', menu: 'â° Menu', stand: 'StojĂ­m kolo (Eso)',
-                restartTitle: 'Opravdu zaÄŤĂ­t novou hru?',
-                restartDesc: 'AktuĂˇlnĂ­ rozehranĂˇ partie a vĹˇechny karty v ruce budou ztraceny.',
-                cancel: 'ZruĹˇit',
-                menuSubtitle: 'TradiÄŤnĂ­ karetnĂ­ hra', closeMenu: 'âś• ZpÄ›t do hry',
-                menuFooterCredit: 'PrĹˇĂ­ â€˘ Prototyp',
-                supportVersionLabel: 'Verze sestavenĂ­',
-                menuPlayDesc: '1â€“3 poÄŤĂ­taÄŤe, pozvĂˇnĂ­ kamarĂˇda nebo online',
-                menuSettingsDesc: 'ObtĂ­Ĺľnost, rychlost, kontrast, zvuk a jazyk',
-                profileTableLabel: 'đźź© Barva stolu', profileTableDesc: 'Vyber si barvu hernĂ­ho plĂˇtna',
-                tableGreen: 'ZelenĂˇ', tableBlue: 'ModrĂˇ', tableBurgundy: 'VĂ­novĂˇ', tableHearts: 'SrdĂ­ÄŤka', table67: '67', tableAnimals: 'ZvĂ­Ĺ™Ăˇtka',
-                profileDeckLabel: 'đź‚  ZadnĂ­ strana karet', profileDeckDesc: 'Vyber si barvu rubu balĂ­ÄŤku',
-                deckRed: 'ÄŚervenĂˇ', deckBlue: 'ModrĂˇ', deckEmerald: 'Smaragd', deck67: '67', deckAnimals: 'ZvĂ­Ĺ™Ăˇtka',
-                statGames: 'Hry', stat1v1: '1v1', statMulti: 'VĂ­ce', statStreak: 'SĂ©rie',
-                onboardTitle: 'VytvoĹ™ si profil',
-                onboardDesc: 'Zvol si pĹ™ezdĂ­vku a ikonku, pod kterou budeĹˇ hrĂˇt u stolu.',
-                onboardNickLabel: 'PĹ™ezdĂ­vka',
-                onboardNickPlaceholder: 'Tvoje pĹ™ezdĂ­vka...',
+                bot: 'Počítač', player: 'Ty', deck: 'Balíček', deckTitle: 'Líznout kartu',
+                restart: '🔄 Nová hra', menu: '☰ Menu', stand: 'Stojím kolo (Eso)',
+                restartTitle: 'Opravdu začít novou hru?',
+                restartDesc: 'Aktuální rozehraná partie a všechny karty v ruce budou ztraceny.',
+                cancel: 'Zrušit',
+                menuSubtitle: 'Tradiční karetní hra', closeMenu: '✕ Zpět do hry',
+                menuFooterCredit: 'Prší • Prototyp',
+                supportVersionLabel: 'Verze sestavení',
+                menuPlayDesc: '1–3 počítače, pozvání kamaráda nebo online',
+                menuSettingsDesc: 'Obtížnost, rychlost, kontrast, zvuk a jazyk',
+                profileTableLabel: '🟩 Barva stolu', profileTableDesc: 'Vyber si barvu herního plátna',
+                tableGreen: 'Zelená', tableBlue: 'Modrá', tableBurgundy: 'Vínová', tableHearts: 'Srdíčka', table67: '67', tableAnimals: 'Zvířátka',
+                profileDeckLabel: '🂠 Zadní strana karet', profileDeckDesc: 'Vyber si barvu rubu balíčku',
+                deckRed: 'Červená', deckBlue: 'Modrá', deckEmerald: 'Smaragd', deck67: '67', deckAnimals: 'Zvířátka',
+                statGames: 'Hry', stat1v1: '1v1', statMulti: 'Více', statStreak: 'Série',
+                onboardTitle: 'Vytvoř si profil',
+                onboardDesc: 'Zvol si přezdívku a ikonku, pod kterou budeš hrát u stolu.',
+                onboardNickLabel: 'Přezdívka',
+                onboardNickPlaceholder: 'Tvoje přezdívka...',
                 onboardAvatarLabel: 'Vyber si avatara',
-                onboardContinue: 'PokraÄŤovat do menu â€ş',
-                playBotTitle: 'đź¤– HrĂˇt s poÄŤĂ­taÄŤem', playBotDesc: 'Vyber poÄŤet poÄŤĂ­taÄŤovĂ˝ch soupeĹ™ĹŻ (1â€“3)',
+                onboardContinue: 'Pokračovat do menu ›',
+                playBotTitle: '🤖 Hrát s počítačem', playBotDesc: 'Vyber počet počítačových soupeřů (1–3)',
                 playBotStart: 'Spustit partii',
-                playInviteTitle: 'đź“¨ Pozvat hrĂˇÄŤe', playInviteDesc: 'SdĂ­lej odkaz nebo kĂłd mĂ­stnosti',
-                copyBtn: 'KopĂ­rovat', playOnlineTitle: 'đźŚ HrĂˇt online', playOnlineDesc: 'NajĂ­t volnĂ˝ stĹŻl (nĂˇhled lobby)',
-                searchBtn: 'Hledat', cancelBtn: 'ZruĹˇit',
-                onlineIdle: 'Server nenĂ­ pĹ™ipojen â€” lze spustit cviÄŤnou hru s 1â€“3 boty.',
-                onlineSearching: 'HledĂˇm volnĂ© hrĂˇÄŤe...', onlineCancelled: 'HledĂˇnĂ­ zruĹˇeno.',
-                onlineNone: 'Ĺ˝ĂˇdnĂ˝ veĹ™ejnĂ˝ stĹŻl nenĂ­ volnĂ˝. MĹŻĹľeĹˇ spustit hru s poÄŤĂ­taÄŤem.',
-                backToMenu: 'â† ZpÄ›t do menu', suitTitle: 'Zvol novou barvu!',
-                suitTimerPrefix: 'ÄŚas na vĂ˝bÄ›r: ', suitTimerSuffix: ' s (jinak se SvrĹˇek vrĂˇtĂ­)',
-                suitCancel: 'ZruĹˇit a vrĂˇtit SvrĹˇka',
-                queenReturned: 'SvrĹˇek vrĂˇcen do ruky. Vyber jinou kartu.',
-                queenTimeout: 'ÄŚas vyprĹˇel! SvrĹˇek zĹŻstal v ruce, vyber jinou kartu.',
-                winTitle: 'đźŽ‰ VyhrĂˇl jsi!',
-                winSubtitle1v1: 'Gratuluji, zbavil ses vĹˇech karet jako prvnĂ­.',
-                winSubtitle: 'Zbavil ses vĹˇech karet jako prvnĂ­. Chcete dohrĂˇt zbytek nebo dĂˇt novou hru?',
-                loseTitle: (name) => `đźŹ† VyhrĂˇl ${name}`,
-                loseSubtitle1v1: 'NevadĂ­, zkus to znovu!',
-                loseSubtitle: 'Kolo skonÄŤilo. Odhlasujte, zda chcete hrĂˇt dĂˇl nebo dĂˇt novou hru.',
-                voteHeading: 'HlasovĂˇnĂ­ u stolu', voteContinue: 'â–¶ HrĂˇt dĂˇl', voteNew: 'đź”„ NovĂˇ hra',
-                voteChoiceContinue: 'HrĂˇt dĂˇl', voteChoiceNew: 'NovĂˇ hra', votePending: 'ÄŚekĂˇ na hlas',
-                continuedMsg: (name) => `PokraÄŤuje se dĂˇl! (${name} uĹľ mĂˇ dohrĂˇno)`,
-                botThinking: (name) => `${name} pĹ™emĂ˝ĹˇlĂ­...`,
-                autoBotMsg: (name) => `VyprĹˇel limit 15 s â€” ${name} udÄ›lal tah za tebe.`,
-                gameStarted: 'Hra zaÄŤala! Jsi na tahu.', turnPlayer: 'Tvoje kolo! Vyber kartu nebo si lĂ­zni.',
-                reshuffled: 'BalĂ­ÄŤek byl promĂ­chĂˇn z odklĂˇdacĂ­ hromĂˇdky!',
-                playedSeven: (who, n, isHuman) => `${who} ${isHuman ? 'jsi zahrĂˇl' : 'zahrĂˇl'} sedmu! (${n} ${n === 1 ? 'karta' : (n >= 2 && n <= 4 ? 'karty' : 'karet')} k lĂ­znutĂ­)`,
-                playedAce: (who, _val, isHuman) => `${who} ${isHuman ? 'jsi zahrĂˇl' : 'zahrĂˇl'} eso! PĹ™ebĂ­t, nebo stĂˇt.`,
-                playedQueen: (who, suit, isHuman) => `${who} ${isHuman ? 'jsi zmÄ›nil' : 'zmÄ›nil'} barvu na ${suit}!`,
-                playedCard: (who, rank, isHuman) => `${who} ${isHuman ? 'jsi zahrĂˇl' : 'zahrĂˇl'} ${rank}.`,
-                drewPenalty: (who, n, isHuman) => `${who} ${isHuman ? 'sis lĂ­zl' : 'si lĂ­zl'} ${n} ${n >= 2 && n <= 4 ? 'karty' : 'karet'}.`,
-                drewOne: (who, _val, isHuman) => `${who} ${isHuman ? 'sis lĂ­zl' : 'si lĂ­zl'} 1 kartu.`,
-                stoodTurn: (who, _val, isHuman) => `${who} ${isHuman ? 'stojĂ­Ĺˇ' : 'stojĂ­'} kolo.`,
-                diffNormal: 'BÄ›ĹľnĂˇ', diffSmart: 'ChytrĂˇ',
-                speedLabel: 'âŹ± Rychlost hranĂ­',
-                speedDesc: 'BÄ›ĹľnĂˇ nebo pomalejĹˇĂ­ (2â€“5 s, pĹ™i 7/A jen 1 s)',
-                speedNormal: 'BÄ›ĹľnĂˇ', speedSlow: 'PomalejĹˇĂ­',
-                contrastNormal: 'BÄ›ĹľnĂ©', contrastLarge: 'VÄ›tĹˇĂ­ rohy',
+                playInviteTitle: '📨 Pozvat hráče', playInviteDesc: 'Sdílej odkaz nebo kód místnosti',
+                copyBtn: 'Kopírovat', playOnlineTitle: '🌐 Hrát online', playOnlineDesc: 'Najít volný stůl (náhled lobby)',
+                searchBtn: 'Hledat', cancelBtn: 'Zrušit',
+                onlineIdle: 'Server není připojen — lze spustit cvičnou hru s 1–3 boty.',
+                onlineSearching: 'Hledám volné hráče...', onlineCancelled: 'Hledání zrušeno.',
+                onlineNone: 'Žádný veřejný stůl není volný. Můžeš spustit hru s počítačem.',
+                backToMenu: '← Zpět do menu', suitTitle: 'Zvol novou barvu!',
+                suitTimerPrefix: 'Čas na výběr: ', suitTimerSuffix: ' s (jinak se Svršek vrátí)',
+                suitCancel: 'Zrušit a vrátit Svrška',
+                queenReturned: 'Svršek vrácen do ruky. Vyber jinou kartu.',
+                queenTimeout: 'Čas vypršel! Svršek zůstal v ruce, vyber jinou kartu.',
+                winTitle: '🎉 Vyhrál jsi!',
+                winSubtitle1v1: 'Gratuluji, zbavil ses všech karet jako první.',
+                winSubtitle: 'Zbavil ses všech karet jako první. Chcete dohrát zbytek nebo dát novou hru?',
+                loseTitle: (name) => `🏆 Vyhrál ${name}`,
+                loseSubtitle1v1: 'Nevadí, zkus to znovu!',
+                loseSubtitle: 'Kolo skončilo. Odhlasujte, zda chcete hrát dál nebo dát novou hru.',
+                voteHeading: 'Hlasování u stolu', voteContinue: '▶ Hrát dál', voteNew: '🔄 Nová hra',
+                voteChoiceContinue: 'Hrát dál', voteChoiceNew: 'Nová hra', votePending: 'Čeká na hlas',
+                continuedMsg: (name) => `Pokračuje se dál! (${name} už má dohráno)`,
+                botThinking: (name) => `${name} přemýšlí...`,
+                autoBotMsg: (name) => `Vypršel limit 15 s — ${name} udělal tah za tebe.`,
+                gameStarted: 'Hra začala! Jsi na tahu.', turnPlayer: 'Tvoje kolo! Vyber kartu nebo si lízni.',
+                reshuffled: 'Balíček byl promíchán z odkládací hromádky!',
+                playedSeven: (who, n, isHuman) => `${who} ${isHuman ? 'jsi zahrál' : 'zahrál'} sedmu! (${n} ${n === 1 ? 'karta' : (n >= 2 && n <= 4 ? 'karty' : 'karet')} k líznutí)`,
+                playedAce: (who, _val, isHuman) => `${who} ${isHuman ? 'jsi zahrál' : 'zahrál'} eso! Přebít, nebo stát.`,
+                playedQueen: (who, suit, isHuman) => `${who} ${isHuman ? 'jsi změnil' : 'změnil'} barvu na ${suit}!`,
+                playedCard: (who, rank, isHuman) => `${who} ${isHuman ? 'jsi zahrál' : 'zahrál'} ${rank}.`,
+                drewPenalty: (who, n, isHuman) => `${who} ${isHuman ? 'sis lízl' : 'si lízl'} ${n} ${n >= 2 && n <= 4 ? 'karty' : 'karet'}.`,
+                drewOne: (who, _val, isHuman) => `${who} ${isHuman ? 'sis lízl' : 'si lízl'} 1 kartu.`,
+                stoodTurn: (who, _val, isHuman) => `${who} ${isHuman ? 'stojíš' : 'stojí'} kolo.`,
+                diffNormal: 'Běžná', diffSmart: 'Chytrá',
+                speedLabel: '⏱ Rychlost hraní',
+                speedDesc: 'Běžná nebo pomalejší (2–5 s, při 7/A jen 1 s)',
+                speedNormal: 'Běžná', speedSlow: 'Pomalejší',
+                contrastNormal: 'Běžné', contrastLarge: 'Větší rohy',
                 volumeLabel: 'Hlasitost',
-                hapticsLabel: 'đź“ł HaptickĂˇ odezva',
-                hapticsDesc: 'Vibrace na mobilu pĹ™i speciĂˇlnĂ­ kartÄ›, tahu a odpoÄŤtu',
-                resetLabel: 'đź—‘ď¸Ź Reset statistik a nastavenĂ­',
-                resetDesc: 'SmaĹľe skĂłre, pĹ™ezdĂ­vku i vĹˇechny uloĹľenĂ© pĹ™edvolby',
+                hapticsLabel: '📳 Haptická odezva',
+                hapticsDesc: 'Vibrace na mobilu při speciální kartě, tahu a odpočtu',
+                resetLabel: '🗑️ Reset statistik a nastavení',
+                resetDesc: 'Smaže skóre, přezdívku i všechny uložené předvolby',
                 resetBtn: 'Resetovat',
-                resetTitle: 'Resetovat vĹˇe?',
-                resetConfirm: 'Opravdu chceĹˇ smazat vĹˇechny uloĹľenĂ© statistiky, pĹ™ezdĂ­vku i nastavenĂ­?'
+                resetTitle: 'Resetovat vše?',
+                resetConfirm: 'Opravdu chceš smazat všechny uložené statistiky, přezdívku i nastavení?'
             },
             en: {
                 bot: 'Bot', player: 'You', deck: 'Deck', deckTitle: 'Draw card',
-                restart: 'đź”„ New game', menu: 'â° Menu', stand: 'Skip turn (Ace)',
+                restart: '🔄 New game', menu: '☰ Menu', stand: 'Skip turn (Ace)',
                 restartTitle: 'Start a new game?',
                 restartDesc: 'Your current match and all cards in hand will be lost.',
                 cancel: 'Cancel',
-                menuSubtitle: 'Traditional card game', closeMenu: 'âś• Back to game',
-                menuFooterCredit: 'PrĹˇĂ­ â€˘ Prototype',
+                menuSubtitle: 'Traditional card game', closeMenu: '✕ Back to game',
+                menuFooterCredit: 'Prší • Prototype',
                 supportVersionLabel: 'Build version',
-                menuPlayDesc: '1â€“3 bots, invite friend or online',
+                menuPlayDesc: '1–3 bots, invite friend or online',
                 menuSettingsDesc: 'Difficulty, speed, contrast, sound and language',
-                profileTableLabel: 'đźź© Table color', profileTableDesc: 'Choose the table felt color',
+                profileTableLabel: '🟩 Table color', profileTableDesc: 'Choose the table felt color',
                 tableGreen: 'Green', tableBlue: 'Blue', tableBurgundy: 'Burgundy', tableHearts: 'Hearts', table67: '67', tableAnimals: 'Animals',
-                profileDeckLabel: 'đź‚  Card back', profileDeckDesc: 'Choose the deck back color',
+                profileDeckLabel: '🂠 Card back', profileDeckDesc: 'Choose the deck back color',
                 deckRed: 'Red', deckBlue: 'Blue', deckEmerald: 'Emerald', deck67: '67', deckAnimals: 'Animals',
                 statGames: 'Games', stat1v1: '1v1', statMulti: 'Multi', statStreak: 'Streak',
                 onboardTitle: 'Create your profile',
@@ -1434,31 +1434,31 @@
                 onboardNickLabel: 'Nickname',
                 onboardNickPlaceholder: 'Your nickname...',
                 onboardAvatarLabel: 'Pick an avatar',
-                onboardContinue: 'Continue to menu â€ş',
-                playBotTitle: 'đź¤– Play vs Bots', playBotDesc: 'Choose number of bot opponents (1â€“3)',
+                onboardContinue: 'Continue to menu ›',
+                playBotTitle: '🤖 Play vs Bots', playBotDesc: 'Choose number of bot opponents (1–3)',
                 playBotStart: 'Start match',
-                playInviteTitle: 'đź“¨ Invite player', playInviteDesc: 'Share a link or room code',
-                copyBtn: 'Copy', playOnlineTitle: 'đźŚ Play online', playOnlineDesc: 'Find an open table (lobby preview)',
+                playInviteTitle: '📨 Invite player', playInviteDesc: 'Share a link or room code',
+                copyBtn: 'Copy', playOnlineTitle: '🌐 Play online', playOnlineDesc: 'Find an open table (lobby preview)',
                 searchBtn: 'Search', cancelBtn: 'Cancel',
-                onlineIdle: 'Server not connected â€” you can start a practice game with 1â€“3 bots.',
+                onlineIdle: 'Server not connected — you can start a practice game with 1–3 bots.',
                 onlineSearching: 'Searching for players...', onlineCancelled: 'Search cancelled.',
                 onlineNone: 'No public lobby found. Start a bot match instead.',
-                backToMenu: 'â† Back to menu', suitTitle: 'Choose a new suit!',
+                backToMenu: '← Back to menu', suitTitle: 'Choose a new suit!',
                 suitTimerPrefix: 'Time left: ', suitTimerSuffix: ' s (otherwise Queen returns)',
                 suitCancel: 'Cancel and return Queen',
                 queenReturned: 'Queen returned to your hand. Pick another card.',
                 queenTimeout: 'Time expired! Queen stayed in your hand, pick another card.',
-                winTitle: 'đźŽ‰ You won!',
+                winTitle: '🎉 You won!',
                 winSubtitle1v1: 'Congratulations, you emptied your hand first.',
                 winSubtitle: 'You emptied your hand first. Vote to continue or start a new game.',
-                loseTitle: (name) => `đźŹ† ${name} won`,
+                loseTitle: (name) => `🏆 ${name} won`,
                 loseSubtitle1v1: 'No worries, try again!',
                 loseSubtitle: 'Round finished. Vote whether to play on or start a new game.',
-                voteHeading: 'Table vote', voteContinue: 'â–¶ Play on', voteNew: 'đź”„ New game',
+                voteHeading: 'Table vote', voteContinue: '▶ Play on', voteNew: '🔄 New game',
                 voteChoiceContinue: 'Play on', voteChoiceNew: 'New game', votePending: 'Waiting',
                 continuedMsg: (name) => `Continuing! (${name} already finished)`,
                 botThinking: (name) => `${name} is thinking...`,
-                autoBotMsg: (name) => `15s limit reached â€” ${name} played for you.`,
+                autoBotMsg: (name) => `15s limit reached — ${name} played for you.`,
                 gameStarted: 'Game started! Your turn.', turnPlayer: 'Your turn! Pick a card or draw.',
                 reshuffled: 'Deck reshuffled from the discard pile!',
                 playedSeven: (who, n) => `${who} played Seven! (${n} cards to draw)`,
@@ -1469,14 +1469,14 @@
                 drewOne: (who) => `${who} drew 1 card.`,
                 stoodTurn: (who) => `${who} skipped a turn.`,
                 diffNormal: 'Normal', diffSmart: 'Smart',
-                speedLabel: 'âŹ± Game speed',
-                speedDesc: 'Normal or slower (2â€“5 s, only 1 s on 7/A)',
+                speedLabel: '⏱ Game speed',
+                speedDesc: 'Normal or slower (2–5 s, only 1 s on 7/A)',
                 speedNormal: 'Normal', speedSlow: 'Slower',
                 contrastNormal: 'Normal', contrastLarge: 'Larger corners',
                 volumeLabel: 'Volume',
-                hapticsLabel: 'đź“ł Haptic feedback',
+                hapticsLabel: '📳 Haptic feedback',
                 hapticsDesc: 'Mobile vibration on special cards, your turn and countdown',
-                resetLabel: 'đź—‘ď¸Ź Reset stats & settings',
+                resetLabel: '🗑️ Reset stats & settings',
                 resetDesc: 'Clears your score, nickname and all saved preferences',
                 resetBtn: 'Reset',
                 resetTitle: 'Reset everything?',
@@ -1627,7 +1627,7 @@
 
             playerStats = { gamesPlayed: 0, wins1v1: 0, winsMulti: 0, winStreak: 0 };
             playerNickname = '';
-            playerAvatar = 'đź§‘';
+            playerAvatar = '🧑';
             botDifficulty = 'normal';
             gameSpeedMode = 'normal';
             cardContrastMode = 'normal';
@@ -1708,7 +1708,7 @@
             if (!onlineSocket) return;
             onlineSocket.emit('respondRestart', { choice });
             document.getElementById('restart-vote-actions').classList.add('hidden');
-            document.getElementById('restart-vote-desc').textContent = 'ÄŚekĂˇm na ostatnĂ­ hrĂˇÄŤe...';
+            document.getElementById('restart-vote-desc').textContent = 'Čekám na ostatní hráče...';
         }
 
         function updateTurnTimerBadge() {
@@ -1717,11 +1717,11 @@
             const isHumanTurn = currentTurnIndex === 0 && !players[0]?.finished && !gameOver && !isModalBlockingGame();
             const isOnlineTurn = onlineMode && !gameOver && !isModalBlockingGame() && currentTurnIndex >= 0;
             if (!isHumanTurn && !isOnlineTurn) {
-                badge.textContent = 'âŹ± â€”';
+                badge.textContent = '⏱ —';
                 badge.className = 'bg-white/10 border border-white/15 text-white/65 px-3 py-1 rounded-full text-xs font-extrabold tabular-nums';
                 return;
             }
-            badge.textContent = `âŹ± ${turnTimeLeft}s`;
+            badge.textContent = `⏱ ${turnTimeLeft}s`;
             if (turnTimeLeft <= 5) {
                 badge.className = 'bg-red-600/35 border border-red-400 text-red-200 px-3 py-1 rounded-full text-xs font-extrabold tabular-nums animate-pulse';
             } else if (turnTimeLeft <= 8) {
@@ -1892,7 +1892,7 @@
             const valid = ['green', 'blue', 'burgundy', 'hearts', '67', 'animals', 'beer', 'retro', 'rainbow', 'blackwood', 'brownwood', 'glass', 'minecraft', 'roblox', 'fortnite', 'lol'].includes(theme);
             if (!valid) theme = 'green';
             if (isPremiumTheme(theme, 'table') && playerStats.gamesPlayed < 20) {
-                setThemeFeedback('table', currentLang === 'en' ? 'Premium tables unlock after 20 games.' : 'PremiovĂ© stoly se odemknou po 20 odehranĂ˝ch hrĂˇch.');
+                setThemeFeedback('table', currentLang === 'en' ? 'Premium tables unlock after 20 games.' : 'Premiové stoly se odemknou po 20 odehraných hrách.');
                 return;
             }
             setThemeFeedback('table', '');
@@ -1905,7 +1905,7 @@
             const valid = ['red', 'blue', 'emerald', '67', 'animals', 'beer', 'retro', 'rainbow', 'gold', 'diamonds', 'pickaxe', 'grass', 'poro'].includes(theme);
             if (!valid) theme = 'red';
             if (isPremiumTheme(theme, 'deck') && playerStats.gamesPlayed < 20) {
-                setThemeFeedback('deck', currentLang === 'en' ? 'Premium card backs unlock after 20 games.' : 'PremiovĂ© zadnĂ­ strany se odemknou po 20 odehranĂ˝ch hrĂˇch.');
+                setThemeFeedback('deck', currentLang === 'en' ? 'Premium card backs unlock after 20 games.' : 'Premiové zadní strany se odemknou po 20 odehraných hrách.');
                 return;
             }
             setThemeFeedback('deck', '');
@@ -1918,29 +1918,29 @@
             const decor = document.getElementById('table-decor');
             if (!decor) return;
             const symbols = theme === 'hearts'
-                ? ['â™Ą']
+                ? ['♥']
                 : theme === '67'
                     ? ['67']
                     : theme === 'animals'
-                        ? ['đź¦Š', 'đźĽ', 'đź¸', 'đź¦', 'đźş', 'đź˛']
+                        ? ['🦊', '🐼', '🐸', '🦁', '🐺', '🐲']
                         : theme === 'beer'
-                            ? ['đźŤş']
+                            ? ['🍺']
                             : theme === 'retro'
-                                ? ['80s', 'â…']
+                                ? ['80s', '★']
                                 : theme === 'rainbow'
-                                    ? ['đźŚ']
+                                    ? ['🌈']
                                     : theme === 'blackwood' || theme === 'brownwood'
-                                        ? ['đźŞµ']
+                                        ? ['🪵']
                                         : theme === 'glass'
-                                            ? ['đź’Ž']
+                                            ? ['💎']
                                             : theme === 'minecraft'
-                                                ? ['â›Ź', 'đźź©']
+                                                ? ['⛏', '🟩']
                                                 : theme === 'roblox'
-                                                    ? ['đźźĄ', 'đźź¦']
+                                                    ? ['🟥', '🟦']
                                                     : theme === 'fortnite'
-                                                        ? ['âšˇ']
+                                                        ? ['⚡']
                                                         : theme === 'lol'
-                                                            ? ['âš”ď¸Ź']
+                                                            ? ['⚔️']
                                                             : [];
             if (symbols.length === 0) { decor.innerHTML = ''; return; }
             decor.innerHTML = Array.from({ length: 18 }, (_, i) => {
@@ -1991,7 +1991,7 @@
                     : 'table-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 cursor-pointer';
                 btn.classList.toggle('premium-locked', locked);
                 btn.dataset.locked = locked ? '1' : '0';
-                btn.title = locked ? 'Odemkne se po 20 odehranĂ˝ch hrĂˇch.' : '';
+                btn.title = locked ? 'Odemkne se po 20 odehraných hrách.' : '';
             });
             document.querySelectorAll('.deck-theme-btn').forEach(btn => {
                 const active = btn.dataset.deck === deckTheme;
@@ -2001,7 +2001,7 @@
                     : 'deck-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 cursor-pointer';
                 btn.classList.toggle('premium-locked', locked);
                 btn.dataset.locked = locked ? '1' : '0';
-                btn.title = locked ? 'Odemkne se po 20 odehranĂ˝ch hrĂˇch.' : '';
+                btn.title = locked ? 'Odemkne se po 20 odehraných hrách.' : '';
             });
         }
 
@@ -2055,7 +2055,7 @@
                     : 'bg-white/15 text-white/80 font-bold text-xs px-3 py-2 rounded-xl cursor-pointer';
             }
             if (badge) {
-                badge.textContent = isSmart ? `đź§  ${dict.diffSmart}` : `đźŽ˛ ${dict.diffNormal}`;
+                badge.textContent = isSmart ? `🧠 ${dict.diffSmart}` : `🎲 ${dict.diffNormal}`;
             }
         }
 
@@ -2142,7 +2142,7 @@
             document.getElementById('restart-confirm-title').textContent = dict.restartTitle;
             document.getElementById('restart-confirm-desc').textContent = dict.restartDesc;
             document.getElementById('restart-cancel-btn').textContent = dict.cancel;
-            document.getElementById('restart-confirm-btn').textContent = dict.restart.replace(/^đź”„\s*/, '');
+            document.getElementById('restart-confirm-btn').textContent = dict.restart.replace(/^🔄\s*/, '');
             document.getElementById('reset-confirm-title').textContent = dict.resetTitle;
             document.getElementById('reset-confirm-desc').textContent = dict.resetConfirm;
             document.getElementById('reset-cancel-btn').textContent = dict.cancel;
@@ -2164,7 +2164,7 @@
             document.getElementById('table-burgundy-label').textContent = dict.tableBurgundy;
             const tablePremiumLabels = currentLang === 'en'
                 ? { hearts: 'Hearts', 67: '67', animals: 'Animals', beer: 'Beer table', retro: 'Retro', rainbow: 'Rainbow', blackwood: 'Black wood', brownwood: 'Brown wood', glass: 'Glass table', minecraft: 'Minecraft', roblox: 'Roblox', fortnite: 'Fortnite', lol: 'League of Legends' }
-                : { hearts: 'SrdĂ­ÄŤka', 67: '67', animals: 'ZvĂ­Ĺ™Ăˇtka', beer: 'PivnĂ­ stĹŻl', retro: 'Retro', rainbow: 'Duha', blackwood: 'ÄŚernĂ© dĹ™evo', brownwood: 'HnÄ›dĂ© dĹ™evo', glass: 'SklenÄ›nĂ˝ stĹŻl', minecraft: 'Minecraft', roblox: 'Roblox', fortnite: 'Fortnite', lol: 'League of Legends' };
+                : { hearts: 'Srdíčka', 67: '67', animals: 'Zvířátka', beer: 'Pivní stůl', retro: 'Retro', rainbow: 'Duha', blackwood: 'Černé dřevo', brownwood: 'Hnědé dřevo', glass: 'Skleněný stůl', minecraft: 'Minecraft', roblox: 'Roblox', fortnite: 'Fortnite', lol: 'League of Legends' };
             Object.entries(tablePremiumLabels).forEach(([key, value]) => {
                 const el = document.getElementById(`table-${key}-label`);
                 if (el) el.textContent = value;
@@ -2181,7 +2181,7 @@
             document.getElementById('deck-emerald-label').textContent = dict.deckEmerald;
             const deckPremiumLabels = currentLang === 'en'
                 ? { 67: '67', animals: 'Animals', beer: 'Beer', retro: 'Retro', rainbow: 'Rainbow', gold: 'Gold', diamonds: 'Diamonds', pickaxe: 'Diamond pickaxe', grass: 'Grass block', poro: 'Poro' }
-                : { 67: '67', animals: 'ZvĂ­Ĺ™Ăˇtka', beer: 'Pivo', retro: 'Retro', rainbow: 'Duha', gold: 'Zlato', diamonds: 'Diamanty', pickaxe: 'DiamantovĂ˝ krumpĂˇÄŤ', grass: 'Grass block', poro: 'Poro' };
+                : { 67: '67', animals: 'Zvířátka', beer: 'Pivo', retro: 'Retro', rainbow: 'Duha', gold: 'Zlato', diamonds: 'Diamanty', pickaxe: 'Diamantový krumpáč', grass: 'Grass block', poro: 'Poro' };
             Object.entries(deckPremiumLabels).forEach(([key, value]) => {
                 const el = document.getElementById(`deck-${key}-label`);
                 if (el) el.textContent = value;
@@ -2218,7 +2218,7 @@
             document.getElementById('play-online-title').textContent = dict.playOnlineTitle;
             document.getElementById('play-online-desc').textContent = currentLang === 'en'
                 ? 'Create a room or join with a code.'
-                : 'VytvoĹ™ mĂ­stnost nebo se pĹ™ipoj kĂłdem.';
+                : 'Vytvoř místnost nebo se připoj kódem.';
             document.getElementById('play-back-btn').textContent = dict.backToMenu;
             document.getElementById('settings-back-btn').textContent = dict.backToMenu;
             document.getElementById('profile-back-btn').textContent = dict.backToMenu;
@@ -2228,10 +2228,10 @@
             document.getElementById('suit-modal-timer-text').innerHTML = `${dict.suitTimerPrefix}<span id="suit-timer" class="font-bold text-amber-300">${queenTimeLeft}</span>${dict.suitTimerSuffix}`;
             document.getElementById('suit-cancel-btn').textContent = dict.suitCancel;
 
-            document.getElementById('suit-btn-srdce').innerHTML = `â™Ą ${getSuitName('srdce')}`;
-            document.getElementById('suit-btn-kule').innerHTML = `â—Ź ${getSuitName('kule')}`;
-            document.getElementById('suit-btn-listy').innerHTML = `â™Ł ${getSuitName('listy')}`;
-            document.getElementById('suit-btn-zaludy').innerHTML = `â™  ${getSuitName('zaludy')}`;
+            document.getElementById('suit-btn-srdce').innerHTML = `♥ ${getSuitName('srdce')}`;
+            document.getElementById('suit-btn-kule').innerHTML = `● ${getSuitName('kule')}`;
+            document.getElementById('suit-btn-listy').innerHTML = `♣ ${getSuitName('listy')}`;
+            document.getElementById('suit-btn-zaludy').innerHTML = `♠ ${getSuitName('zaludy')}`;
 
             document.getElementById('vote-heading').textContent = dict.voteHeading;
             document.getElementById('gameover-continue-btn').textContent = dict.voteContinue;
@@ -2275,7 +2275,7 @@
                 else if (token && roomCode) onlineSocket.emit('rejoinRoom', { code: roomCode, token });
             });
             onlineSocket.on('disconnect', () => {
-                document.getElementById('online-status').textContent = 'PĹ™ipojenĂ­ ztraceno. Server ÄŤekĂˇ 30 s na reconnect.';
+                document.getElementById('online-status').textContent = 'Připojení ztraceno. Server čeká 30 s na reconnect.';
             });
             onlineSocket.on('mpSession', ({ token, code, playerId }) => {
                 onlineSessionToken = token;
@@ -2291,17 +2291,17 @@
                 modal.classList.remove('hidden');
                 actions.classList.remove('hidden');
                 if (isRequester || requesterId === onlineMyId) {
-                    document.getElementById('restart-vote-title').textContent = 'ÄŚekĂˇm na hlasovĂˇnĂ­';
-                    document.getElementById('restart-vote-desc').textContent = 'PozvanĂ˝ hrĂˇÄŤ rozhoduje, zda restartovat hru.';
+                    document.getElementById('restart-vote-title').textContent = 'Čekám na hlasování';
+                    document.getElementById('restart-vote-desc').textContent = 'Pozvaný hráč rozhoduje, zda restartovat hru.';
                     actions.classList.add('hidden');
                 } else {
                     document.getElementById('restart-vote-title').textContent = 'Restartovat hru?';
-                    document.getElementById('restart-vote-desc').textContent = `${requesterName} chce restartovat aktuĂˇlnĂ­ hru.`;
+                    document.getElementById('restart-vote-desc').textContent = `${requesterName} chce restartovat aktuální hru.`;
                 }
             });
             onlineSocket.on('mpRestartResult', ({ accepted }) => {
                 document.getElementById('restart-vote-modal').classList.add('hidden');
-                if (!accepted) document.getElementById('online-status').textContent = 'Restart byl zruĹˇen.';
+                if (!accepted) document.getElementById('online-status').textContent = 'Restart byl zrušen.';
             });
             onlineSocket.on('mpTimer', ({ turnTimeLeft: serverTurnTimeLeft }) => {
                 if (!onlineState) return;
@@ -2318,13 +2318,13 @@
             onlineMode = true;
             setupOnlineSocket();
             openMainMenu('play');
-            document.getElementById('online-status').textContent = 'VytvoĹ™ mĂ­stnost nebo se pĹ™ipoj kĂłdem.';
+            document.getElementById('online-status').textContent = 'Vytvoř místnost nebo se připoj kódem.';
         }
 
         function createOnlineRoom() {
             onlineMode = true;
             setupOnlineSocket();
-            onlineSocket.emit('createRoom', { name: playerNickname || 'HrĂˇÄŤ', avatar: playerAvatar });
+            onlineSocket.emit('createRoom', { name: playerNickname || 'Hráč', avatar: playerAvatar });
         }
 
         function joinOnlineRoom(code) {
@@ -2332,7 +2332,7 @@
             setupOnlineSocket();
             const clean = (code || document.getElementById('online-join-code').value || '').trim().toUpperCase();
             if (!clean) return;
-            onlineSocket.emit('joinRoom', { code: clean, name: playerNickname || 'HrĂˇÄŤ', avatar: playerAvatar });
+            onlineSocket.emit('joinRoom', { code: clean, name: playerNickname || 'Hráč', avatar: playerAvatar });
         }
 
         function startOnlineGame() {
@@ -2342,7 +2342,7 @@
         function copyOnlineInvite() {
             if (!onlineRoomCode) return;
             const url = `${location.origin}${location.pathname}?online=1&room=${onlineRoomCode}`;
-            navigator.clipboard?.writeText(url).catch(() => prompt('ZkopĂ­ruj odkaz:', url));
+            navigator.clipboard?.writeText(url).catch(() => prompt('Zkopíruj odkaz:', url));
         }
 
         function renderOnlineLobby() {
@@ -2352,14 +2352,14 @@
             document.getElementById('online-controls').classList.add('hidden');
             document.getElementById('online-room-panel').classList.remove('hidden');
             document.getElementById('online-room-code').textContent = state.code;
-            document.getElementById('online-lobby-players').innerHTML = state.players.map(p => `<div class="bg-white/5 border border-white/10 rounded-lg p-2"><b>${p.avatar} ${p.name}</b><div class="text-xs text-white/60">${p.id === state.hostId ? 'Host' : 'HrĂˇÄŤ'} Â· ${p.cardCount} karet</div></div>`).join('');
+            document.getElementById('online-lobby-players').innerHTML = state.players.map(p => `<div class="bg-white/5 border border-white/10 rounded-lg p-2"><b>${p.avatar} ${p.name}</b><div class="text-xs text-white/60">${p.id === state.hostId ? 'Host' : 'Hráč'} · ${p.cardCount} karet</div></div>`).join('');
             const isHost = state.hostId === onlineMyId;
             const startBtn = document.getElementById('online-start-btn');
             startBtn.classList.toggle('hidden', !isHost);
             startBtn.disabled = state.players.length < 2;
             document.getElementById('online-status').textContent = isHost
-                ? (state.players.length < 2 ? 'ÄŚekĂˇm na dalĹˇĂ­ho hrĂˇÄŤe.' : 'MĹŻĹľeĹˇ spustit partii.')
-                : 'ÄŚekĂˇm na hosta.';
+                ? (state.players.length < 2 ? 'Čekám na dalšího hráče.' : 'Můžeš spustit partii.')
+                : 'Čekám na hosta.';
         }
 
         function applyOnlineState(state) {
@@ -2478,8 +2478,8 @@
             try { copied = document.execCommand('copy'); } catch (e) { copied = false; }
             if (feedback) {
                 feedback.textContent = copied
-                    ? (currentLang === 'en' ? 'Invite link copied.' : 'Odkaz pro pozvĂˇnĂ­ zkopĂ­rovĂˇn.')
-                    : (currentLang === 'en' ? 'Select and copy the link manually.' : 'OznaÄŤ a zkopĂ­ruj odkaz ruÄŤnÄ›.');
+                    ? (currentLang === 'en' ? 'Invite link copied.' : 'Odkaz pro pozvání zkopírován.')
+                    : (currentLang === 'en' ? 'Select and copy the link manually.' : 'Označ a zkopíruj odkaz ručně.');
             }
         }
 
@@ -2515,8 +2515,8 @@
 
             if (topBtn) {
                 topBtn.textContent = active
-                    ? (currentLang === 'en' ? `đź”Š Sound (${pct}%)` : `đź”Š Zvuk (${pct}%)`)
-                    : (currentLang === 'en' ? 'đź”‡ Muted' : 'đź”‡ Ztlumeno');
+                    ? (currentLang === 'en' ? `🔊 Sound (${pct}%)` : `🔊 Zvuk (${pct}%)`)
+                    : (currentLang === 'en' ? '🔇 Muted' : '🔇 Ztlumeno');
             }
             if (toggleBtn) {
                 toggleBtn.textContent = active
@@ -2564,25 +2564,25 @@
             const isEn = currentLang === 'en';
             document.documentElement.lang = currentLang;
 
-            document.getElementById('menu-play-label').textContent = isEn ? 'Play' : 'HrĂˇt';
-            document.getElementById('menu-settings-label').textContent = isEn ? 'Settings' : 'NastavenĂ­';
+            document.getElementById('menu-play-label').textContent = isEn ? 'Play' : 'Hrát';
+            document.getElementById('menu-settings-label').textContent = isEn ? 'Settings' : 'Nastavení';
             document.getElementById('menu-rules-label').textContent = isEn ? 'Rules' : 'Pravidla';
-            document.getElementById('menu-rules-desc').textContent = isEn ? 'Complete rules and special cards' : 'KompletnĂ­ pravidla a speciĂˇlnĂ­ karty';
+            document.getElementById('menu-rules-desc').textContent = isEn ? 'Complete rules and special cards' : 'Kompletní pravidla a speciální karty';
             document.getElementById('menu-support-label').textContent = isEn ? 'Support' : 'Podpora';
-            document.getElementById('menu-support-desc').textContent = isEn ? 'Rules and feedback' : 'NĂˇpovÄ›da, pravidla a zpÄ›tnĂˇ vazba';
+            document.getElementById('menu-support-desc').textContent = isEn ? 'Rules and feedback' : 'Nápověda, pravidla a zpětná vazba';
 
-            document.getElementById('settings-profile-label').textContent = isEn ? 'đźŞŞ Player profile' : 'đźŞŞ Profil hrĂˇÄŤe';
-            document.getElementById('settings-profile-desc').textContent = isEn ? 'Custom nickname and avatar at the table' : 'VlastnĂ­ pĹ™ezdĂ­vka a avatar u stolu';
-            document.getElementById('player-nickname-input').placeholder = isEn ? 'Your nickname...' : 'Tvoje pĹ™ezdĂ­vka...';
-            document.getElementById('settings-difficulty-label').textContent = isEn ? 'đź§  Bot difficulty' : 'đź§  ObtĂ­Ĺľnost poÄŤĂ­taÄŤĹŻ';
-            document.getElementById('settings-difficulty-desc').textContent = isEn ? 'Normal or smarter tactics' : 'BÄ›ĹľnĂˇ nebo chytĹ™ejĹˇĂ­ taktika';
-            document.getElementById('settings-contrast-label').textContent = isEn ? 'đź”Ť Card contrast / size' : 'đź”Ť Kontrast / velikost karet';
-            document.getElementById('settings-contrast-desc').textContent = isEn ? 'Normal or larger corners & labels for mobile' : 'BÄ›ĹľnĂ© nebo vÄ›tĹˇĂ­ rohy a popisky pro mobil';
-            document.getElementById('settings-sound-label').textContent = isEn ? 'đź”Š Sound' : 'đź”Š Zvuk';
-            document.getElementById('settings-sound-desc').textContent = isEn ? 'Card and effect sounds' : 'Zvuky karet a speciĂˇlnĂ­ch efektĹŻ';
-            document.getElementById('settings-lang-label').textContent = isEn ? 'đźŚŤ Language' : 'đźŚŤ Jazyk';
+            document.getElementById('settings-profile-label').textContent = isEn ? '🪪 Player profile' : '🪪 Profil hráče';
+            document.getElementById('settings-profile-desc').textContent = isEn ? 'Custom nickname and avatar at the table' : 'Vlastní přezdívka a avatar u stolu';
+            document.getElementById('player-nickname-input').placeholder = isEn ? 'Your nickname...' : 'Tvoje přezdívka...';
+            document.getElementById('settings-difficulty-label').textContent = isEn ? '🧠 Bot difficulty' : '🧠 Obtížnost počítačů';
+            document.getElementById('settings-difficulty-desc').textContent = isEn ? 'Normal or smarter tactics' : 'Běžná nebo chytřejší taktika';
+            document.getElementById('settings-contrast-label').textContent = isEn ? '🔍 Card contrast / size' : '🔍 Kontrast / velikost karet';
+            document.getElementById('settings-contrast-desc').textContent = isEn ? 'Normal or larger corners & labels for mobile' : 'Běžné nebo větší rohy a popisky pro mobil';
+            document.getElementById('settings-sound-label').textContent = isEn ? '🔊 Sound' : '🔊 Zvuk';
+            document.getElementById('settings-sound-desc').textContent = isEn ? 'Card and effect sounds' : 'Zvuky karet a speciálních efektů';
+            document.getElementById('settings-lang-label').textContent = isEn ? '🌍 Language' : '🌍 Jazyk';
             document.getElementById('settings-lang-desc').textContent = isEn ? 'Menu and rules language' : 'Jazyk menu a pravidel';
-            document.getElementById('settings-back-btn').textContent = isEn ? 'â† Back to menu' : 'â† ZpÄ›t do menu';
+            document.getElementById('settings-back-btn').textContent = isEn ? '← Back to menu' : '← Zpět do menu';
 
             document.getElementById('rules-content').innerHTML = isEn
                 ? `<div>
@@ -2596,44 +2596,44 @@
                     <div>
                         <div class="font-bold text-amber-300 mb-1">3. Special Cards</div>
                         <ul class="list-disc list-inside space-y-1">
-                            <li><strong>7</strong> â€“ next player draws <strong>+2 cards</strong>. Can be stacked with another 7 (+2, +4, +6â€¦).</li>
-                            <li><strong>A (Ace)</strong> â€“ next player <strong>skips a turn</strong>. Can be countered with another Ace; otherwise click <em>Skip turn</em>.</li>
-                            <li><strong>Q (Ober / Queen)</strong> â€“ wild card to <strong>change the suit</strong>. You have 5 seconds to choose, or the card returns to your hand.</li>
+                            <li><strong>7</strong> – next player draws <strong>+2 cards</strong>. Can be stacked with another 7 (+2, +4, +6…).</li>
+                            <li><strong>A (Ace)</strong> – next player <strong>skips a turn</strong>. Can be countered with another Ace; otherwise click <em>Skip turn</em>.</li>
+                            <li><strong>Q (Ober / Queen)</strong> – wild card to <strong>change the suit</strong>. You have 5 seconds to choose, or the card returns to your hand.</li>
                         </ul>
                     </div>
                     <div>
                         <div class="font-bold text-amber-300 mb-1">4. Deck & Turn Timer</div>
-                        <p>32-card deck (4 cards initially). You have <strong>15 seconds</strong> per turn â€” if time runs out, a bot plays automatically for you.</p>
+                        <p>32-card deck (4 cards initially). You have <strong>15 seconds</strong> per turn — if time runs out, a bot plays automatically for you.</p>
                     </div>`
                 : `<div>
-                        <div class="font-bold text-amber-300 mb-1">1. CĂ­l hry</div>
-                        <p>Zbav se vĹˇech karet v ruce dĹ™Ă­ve neĹľ soupeĹ™i. Kdo vyloĹľĂ­ poslednĂ­ kartu, vyhrĂˇvĂˇ partii.</p>
+                        <div class="font-bold text-amber-300 mb-1">1. Cíl hry</div>
+                        <p>Zbav se všech karet v ruce dříve než soupeři. Kdo vyloží poslední kartu, vyhrává partii.</p>
                     </div>
                     <div>
-                        <div class="font-bold text-amber-300 mb-1">2. ZĂˇkladnĂ­ tah</div>
-                        <p>Na vrchnĂ­ kartu odklĂˇdacĂ­ hromĂˇdky mĹŻĹľeĹˇ poloĹľit kartu se stejnou <strong>barvou</strong> (nebo aktivnÄ› zvolenou barvou) nebo stejnou <strong>hodnotou</strong>. Pokud nemĹŻĹľeĹˇ nebo nechceĹˇ hrĂˇt, lĂ­zneĹˇ si 1 kartu z balĂ­ÄŤku a tah pĹ™echĂˇzĂ­ na dalĹˇĂ­ho hrĂˇÄŤe.</p>
+                        <div class="font-bold text-amber-300 mb-1">2. Základní tah</div>
+                        <p>Na vrchní kartu odkládací hromádky můžeš položit kartu se stejnou <strong>barvou</strong> (nebo aktivně zvolenou barvou) nebo stejnou <strong>hodnotou</strong>. Pokud nemůžeš nebo nechceš hrát, lízneš si 1 kartu z balíčku a tah přechází na dalšího hráče.</p>
                     </div>
                     <div>
-                        <div class="font-bold text-amber-300 mb-1">3. SpeciĂˇlnĂ­ karty</div>
+                        <div class="font-bold text-amber-300 mb-1">3. Speciální karty</div>
                         <ul class="list-disc list-inside space-y-1">
-                            <li><strong>7 (Sedma)</strong> â€“ dalĹˇĂ­ hrĂˇÄŤ si lĂ­Ĺľe <strong>+2 karty</strong>. Trest lze pĹ™ebĂ­t dalĹˇĂ­ sedmiÄŤkou a souÄŤet se sÄŤĂ­tĂˇ (+2, +4, +6â€¦).</li>
-                            <li><strong>A (Eso)</strong> â€“ dalĹˇĂ­ hrĂˇÄŤ <strong>stojĂ­ kolo</strong>. Lze pĹ™ebĂ­t dalĹˇĂ­m Esem, jinak musĂ­Ĺˇ pouĹľĂ­t tlaÄŤĂ­tko <em>StojĂ­m kolo</em>.</li>
-                            <li><strong>Q (SvrĹˇek)</strong> â€“ ĹľolĂ­k, kterĂ˝m mĹŻĹľeĹˇ <strong>zmÄ›nit barvu</strong> (vÄŤetnÄ› pĹ™ebitĂ­ jinĂ© karty). Na vĂ˝bÄ›r mĂˇĹˇ 5 sekund, jinak se SvrĹˇek vracĂ­ do ruky.</li>
+                            <li><strong>7 (Sedma)</strong> – další hráč si líže <strong>+2 karty</strong>. Trest lze přebít další sedmičkou a součet se sčítá (+2, +4, +6…).</li>
+                            <li><strong>A (Eso)</strong> – další hráč <strong>stojí kolo</strong>. Lze přebít dalším Esem, jinak musíš použít tlačítko <em>Stojím kolo</em>.</li>
+                            <li><strong>Q (Svršek)</strong> – žolík, kterým můžeš <strong>změnit barvu</strong> (včetně přebití jiné karty). Na výběr máš 5 sekund, jinak se Svršek vrací do ruky.</li>
                         </ul>
                     </div>
                     <div>
-                        <div class="font-bold text-amber-300 mb-1">4. BalĂ­ÄŤek a ÄŤas na tah</div>
-                        <p>Hraje se s 32 kartami (4 na zaÄŤĂˇtku). Na tah mĂˇĹˇ <strong>15 sekund</strong> â€” pokud ÄŤas vyprĹˇĂ­, poÄŤĂ­taÄŤ automaticky zahraje za tebe.</p>
+                        <div class="font-bold text-amber-300 mb-1">4. Balíček a čas na tah</div>
+                        <p>Hraje se s 32 kartami (4 na začátku). Na tah máš <strong>15 sekund</strong> — pokud čas vyprší, počítač automaticky zahraje za tebe.</p>
                     </div>`;
-            document.getElementById('rules-back-btn').textContent = isEn ? 'â† Back to menu' : 'â† ZpÄ›t do menu';
+            document.getElementById('rules-back-btn').textContent = isEn ? '← Back to menu' : '← Zpět do menu';
 
-            document.getElementById('support-kofi-title').textContent = isEn ? 'Support the creator (Ko-fi)' : 'Podpora tvĹŻrce (Ko-fi)';
-            document.getElementById('support-kofi-desc').textContent = isEn ? 'Enjoying the game? You can optionally support me on Ko-fi.' : 'LĂ­bĂ­ se ti hra? MĹŻĹľeĹˇ mÄ› dobrovolnÄ› podpoĹ™it na Ko-fi.';
-            document.getElementById('support-kofi-btn-label').textContent = isEn ? 'Support on Ko-fi' : 'PodpoĹ™it na Ko-fi';
-            document.getElementById('support-form-title').textContent = isEn ? 'Report an issue / idea' : 'NahlĂˇsit problĂ©m / nĂˇpad';
-            document.getElementById('support-note').placeholder = isEn ? 'Describe a bug or suggestion...' : 'PopiĹˇ chybu nebo nĂˇvrh...';
+            document.getElementById('support-kofi-title').textContent = isEn ? 'Support the creator (Ko-fi)' : 'Podpora tvůrce (Ko-fi)';
+            document.getElementById('support-kofi-desc').textContent = isEn ? 'Enjoying the game? You can optionally support me on Ko-fi.' : 'Líbí se ti hra? Můžeš mě dobrovolně podpořit na Ko-fi.';
+            document.getElementById('support-kofi-btn-label').textContent = isEn ? 'Support on Ko-fi' : 'Podpořit na Ko-fi';
+            document.getElementById('support-form-title').textContent = isEn ? 'Report an issue / idea' : 'Nahlásit problém / nápad';
+            document.getElementById('support-note').placeholder = isEn ? 'Describe a bug or suggestion...' : 'Popiš chybu nebo návrh...';
             document.getElementById('support-submit-btn').textContent = isEn ? 'Send' : 'Odeslat';
-            document.getElementById('support-back-btn').textContent = isEn ? 'â† Back to menu' : 'â† ZpÄ›t do menu';
+            document.getElementById('support-back-btn').textContent = isEn ? '← Back to menu' : '← Zpět do menu';
 
             document.getElementById('lang-cs-btn').className = !isEn
                 ? 'bg-amber-500 text-stone-950 font-bold text-xs px-3 py-2 rounded-xl cursor-pointer'
@@ -2669,14 +2669,14 @@
             const text = noteEl.value.trim();
             if (!text) {
                 feedbackEl.className = 'text-xs text-amber-300';
-                feedbackEl.textContent = currentLang === 'en' ? 'Please write a message first.' : 'NejdĹ™Ă­v napiĹˇ zprĂˇvu.';
+                feedbackEl.textContent = currentLang === 'en' ? 'Please write a message first.' : 'Nejdřív napiš zprávu.';
                 return;
             }
 
             submitBtn.disabled = true;
             submitBtn.classList.add('opacity-60');
             feedbackEl.className = 'text-xs text-white/75';
-            feedbackEl.textContent = currentLang === 'en' ? 'Sending...' : 'OdesĂ­lĂˇm...';
+            feedbackEl.textContent = currentLang === 'en' ? 'Sending...' : 'Odesílám...';
 
             try {
                 const res = await fetch(FORMSPREE_ENDPOINT, {
@@ -2695,13 +2695,13 @@
                 if (res.ok) {
                     noteEl.value = '';
                     feedbackEl.className = 'text-xs text-emerald-300';
-                    feedbackEl.textContent = currentLang === 'en' ? 'Sent! Thank you for the feedback.' : 'OdeslĂˇno! DÄ›kuji za zprĂˇvu.';
+                    feedbackEl.textContent = currentLang === 'en' ? 'Sent! Thank you for the feedback.' : 'Odesláno! Děkuji za zprávu.';
                 } else {
                     throw new Error('HTTP ' + res.status);
                 }
             } catch (err) {
                 feedbackEl.className = 'text-xs text-red-300';
-                feedbackEl.textContent = currentLang === 'en' ? 'Failed to send. Please try again.' : 'NepodaĹ™ilo se odeslat. Zkus to prosĂ­m znovu.';
+                feedbackEl.textContent = currentLang === 'en' ? 'Failed to send. Please try again.' : 'Nepodařilo se odeslat. Zkus to prosím znovu.';
             } finally {
                 submitBtn.disabled = false;
                 submitBtn.classList.remove('opacity-60');
@@ -2796,7 +2796,7 @@
 
             let actionBadge = '';
             if (card.rank === '7') actionBadge = `<span class="action-pill bg-red-600">+2</span>`;
-            else if (card.rank === 'A') actionBadge = `<span class="action-pill bg-blue-600">${currentLang === 'en' ? 'SKIP' : 'STOJĂŤ'}</span>`;
+            else if (card.rank === 'A') actionBadge = `<span class="action-pill bg-blue-600">${currentLang === 'en' ? 'SKIP' : 'STOJÍ'}</span>`;
             else if (card.rank === 'Q') actionBadge = `<span class="action-pill bg-amber-500">${currentLang === 'en' ? 'SUIT' : 'BARVA'}</span>`;
 
             const centerContent = figureSvg
@@ -2842,8 +2842,8 @@
                     miniCards.appendChild(back);
                 }
                 p.lastDrawCount = 0;
-                const placeBadge = p.finished ? ' âś“' : '';
-                const avatar = onlineMode ? (p.serverAvatar || 'đź§‘') : 'đź¤–';
+                const placeBadge = p.finished ? ' ✓' : '';
+                const avatar = onlineMode ? (p.serverAvatar || '🧑') : '🤖';
                 box.innerHTML = `<span class="text-xs font-bold">${avatar} ${getPlayerDisplayName(p)} (${p.hand.length})${placeBadge}</span>`;
                 box.appendChild(miniCards);
                 botsBarEl.appendChild(box);
@@ -2971,16 +2971,16 @@
                 if (vote === 'continue') continueVotes++;
                 if (vote === 'new') newVotes++;
                 const voteText = vote === 'continue'
-                    ? `â–¶ ${dict.voteChoiceContinue}`
+                    ? `▶ ${dict.voteChoiceContinue}`
                     : vote === 'new'
-                        ? `đź”„ ${dict.voteChoiceNew}`
-                        : `âŹł ${dict.votePending}`;
+                        ? `🔄 ${dict.voteChoiceNew}`
+                        : `⏳ ${dict.votePending}`;
                 const colorClass = vote === 'continue'
                     ? 'text-amber-300'
                     : vote === 'new'
                         ? 'text-emerald-300'
                         : 'text-white/50';
-                return `<div class="flex items-center justify-between"><span>${p.isBot ? 'đź¤–' : playerAvatar} ${getPlayerDisplayName(p)}</span><span class="font-bold ${colorClass}">${voteText}</span></div>`;
+                return `<div class="flex items-center justify-between"><span>${p.isBot ? '🤖' : playerAvatar} ${getPlayerDisplayName(p)}</span><span class="font-bold ${colorClass}">${voteText}</span></div>`;
             }).join('');
 
             tallyEl.textContent = `${dict.voteChoiceContinue}: ${continueVotes} | ${dict.voteChoiceNew}: ${newVotes}`;
