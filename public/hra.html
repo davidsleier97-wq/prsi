@@ -2958,7 +2958,9 @@
 
         // Start
         loadProfileAndDifficulty();
-        const directOnline = new URLSearchParams(location.search).get('online') === '1';
+        const params = new URLSearchParams(location.search);
+        const directOnline = params.get('online') === '1';
+        const directMenu = params.get('menu') === '1';
         if (directOnline) {
             onlineMode = true;
             setupOnlineSocket();
@@ -2970,7 +2972,19 @@
             gameOver = false;
             render();
         }
-        initGame();
+        if (directMenu) {
+            onlineMode = false;
+            hasStartedGame = false;
+            players = [];
+            deck = [];
+            discardPile = [];
+            activeSuit = null;
+            currentTurnIndex = 0;
+            gameOver = false;
+            render();
+        } else {
+            initGame();
+        }
         let savedLang = null;
         let profileDone = false;
         try {
@@ -2982,7 +2996,7 @@
             setLanguage(savedLang);
             if (picker) { picker.classList.add('hidden'); picker.style.display = 'none'; }
             if (!profileDone) openOnboardingProfileModal();
-            else openMainMenu(onlineMode ? 'play' : 'root');
+            else openMainMenu(directMenu ? 'root' : (onlineMode ? 'play' : 'root'));
         } else {
             const menu = document.getElementById('main-menu-modal');
             if (menu) { menu.classList.add('hidden'); menu.style.display = 'none'; }
