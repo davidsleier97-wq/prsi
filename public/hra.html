@@ -326,10 +326,6 @@
             background: linear-gradient(#22c55e 0 32%, #7c3f12 32% 100%);
         }
         body.deck-grass .card-back::after { content: 'GRASS'; font-size: 8px; letter-spacing: 0.5px; background: rgba(69,26,3,0.9); }
-        body.deck-poro .card-back {
-            background: radial-gradient(circle, #e0f2fe 0%, #93c5fd 45%, #1e3a8a 100%);
-        }
-        body.deck-poro .card-back::after { content: '🐻 PORO'; font-size: 9px; letter-spacing: 0; border: 0; background: transparent; }
         .bot-mini-card {
             width: 34px;
             height: 50px;
@@ -763,11 +759,11 @@
                         <button type="button" data-premium="1" data-table="rainbow" onclick="setTableTheme('rainbow')" class="table-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-8 h-8 rounded-full border border-white/30" style="background: linear-gradient(135deg,#ef4444,#f59e0b,#22c55e,#38bdf8,#a855f7);"></span><span id="table-rainbow-label" class="text-[11px] font-bold">Duha</span></button>
                         <button type="button" data-premium="1" data-table="blackwood" onclick="setTableTheme('blackwood')" class="table-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-8 h-8 rounded-full border border-white/30" style="background: linear-gradient(135deg,#18181b,#09090b,#27272a);"></span><span id="table-blackwood-label" class="text-[11px] font-bold">Černé dřevo</span></button>
                         <button type="button" data-premium="1" data-table="brownwood" onclick="setTableTheme('brownwood')" class="table-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-8 h-8 rounded-full border border-white/30" style="background: linear-gradient(135deg,#8a4b24,#4a2817,#24140c);"></span><span id="table-brownwood-label" class="text-[11px] font-bold">Hnědé dřevo</span></button>
-                        <button type="button" data-premium="1" data-table="glass" onclick="setTableTheme('glass')" class="table-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center text-xl" style="background: linear-gradient(135deg,rgba(56,189,248,.7),rgba(99,102,241,.25),#0f172a);">💎</span><span id="table-glass-label" class="text-[11px] font-bold">Skleněný stůl</span></button>
+                        <button type="button" data-premium="1" data-table="glass" onclick="setTableTheme('glass')" class="table-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center text-xl" style="background: linear-gradient(135deg,rgba(56,189,248,.7),rgba(99,102,241,.25),#0f172a);">💎</span><span id="table-glass-label" class="text-[11px] font-bold">Diamantový stůl</span></button>
                         <button type="button" data-premium="1" data-table="minecraft" onclick="setTableTheme('minecraft')" class="table-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center text-xl" style="background: linear-gradient(135deg,#22c55e 0 46%,#78350f 46% 100%);">⛏</span><span id="table-minecraft-label" class="text-[11px] font-bold">Minecraft</span></button>
-                        <button type="button" data-premium="1" data-table="roblox" onclick="setTableTheme('roblox')" class="table-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center text-xl" style="background: linear-gradient(135deg,#dc2626,#111827,#2563eb);">🟥</span><span id="table-roblox-label" class="text-[11px] font-bold">Roblox</span></button>
-                        <button type="button" data-premium="1" data-table="fortnite" onclick="setTableTheme('fortnite')" class="table-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center text-xl" style="background: linear-gradient(135deg,#312e81,#7c3aed,#0ea5e9);">⚡</span><span id="table-fortnite-label" class="text-[11px] font-bold">Fortnite</span></button>
-                        <button type="button" data-premium="1" data-table="lol" onclick="setTableTheme('lol')" class="table-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center text-xl" style="background: linear-gradient(135deg,#0f172a,#0e7490,#422006);">⚔️</span><span id="table-lol-label" class="text-[11px] font-bold">League of Legends</span></button>
+                        <button type="button" data-premium="1" data-table="roblox" onclick="setTableTheme('roblox')" class="table-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center text-xl" style="background: linear-gradient(135deg,#dc2626,#111827,#2563eb);">🟥</span><span id="table-roblox-label" class="text-[11px] font-bold">Blocky</span></button>
+                        <button type="button" data-premium="1" data-table="fortnite" onclick="setTableTheme('fortnite')" class="table-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center text-xl" style="background: linear-gradient(135deg,#312e81,#7c3aed,#0ea5e9);">⚡</span><span id="table-fortnite-label" class="text-[11px] font-bold">Blesk</span></button>
+                        <button type="button" data-premium="1" data-table="lol" onclick="setTableTheme('lol')" class="table-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center text-xl" style="background: linear-gradient(135deg,#0f172a,#0e7490,#422006);">⚔️</span><span id="table-lol-label" class="text-[11px] font-bold">Boj</span></button>
                     </div>
                     <div id="table-premium-feedback" class="text-xs text-amber-300 min-h-[16px]"></div>
                 </div>
@@ -790,7 +786,6 @@
                         <button type="button" data-premium="1" data-deck="diamonds" onclick="setDeckTheme('diamonds')" class="deck-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-7 h-10 rounded-md border-2 border-[#f5e6c8] flex items-center justify-center text-xl text-sky-100" style="background: radial-gradient(circle,#bae6fd,#0ea5e9,#1e3a8a);">♦</span><span id="deck-diamonds-label" class="text-[11px] font-bold">Diamanty</span></button>
                         <button type="button" data-premium="1" data-deck="pickaxe" onclick="setDeckTheme('pickaxe')" class="deck-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-7 h-10 rounded-md border-2 border-[#f5e6c8] flex items-center justify-center text-xl" style="background: radial-gradient(circle,#e5e7eb,#64748b,#111827);">⛏</span><span id="deck-pickaxe-label" class="text-[11px] font-bold">Diamantový krumpáč</span></button>
                         <button type="button" data-premium="1" data-deck="grass" onclick="setDeckTheme('grass')" class="deck-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-7 h-10 rounded-md border-2 border-[#f5e6c8] flex items-center justify-center text-[8px] font-black" style="background: linear-gradient(#22c55e 0 32%,#7c3f12 32% 100%);">GRASS</span><span id="deck-grass-label" class="text-[11px] font-bold">Grass block</span></button>
-                        <button type="button" data-premium="1" data-deck="poro" onclick="setDeckTheme('poro')" class="deck-theme-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl border border-white/15 bg-white/5 cursor-pointer"><span class="w-7 h-10 rounded-md border-2 border-[#f5e6c8] flex items-center justify-center text-lg" style="background: radial-gradient(circle,#e0f2fe,#93c5fd,#1e3a8a);">🐻</span><span id="deck-poro-label" class="text-[11px] font-bold">Poro</span></button>
                     </div>
                     <div id="deck-premium-feedback" class="text-xs text-amber-300 min-h-[16px]"></div>
                 </div>
@@ -1827,7 +1822,7 @@
                 if (savedSpeed === 'slow' || savedSpeed === 'normal') gameSpeedMode = savedSpeed;
                 if (savedContrast === 'large' || savedContrast === 'normal') cardContrastMode = savedContrast;
                 if (['green', 'blue', 'burgundy', 'hearts', '67', 'animals', 'beer', 'retro', 'rainbow', 'blackwood', 'brownwood', 'glass', 'minecraft', 'roblox', 'fortnite', 'lol'].includes(savedTable)) tableTheme = savedTable;
-                if (['red', 'blue', 'emerald', '67', 'animals', 'beer', 'retro', 'rainbow', 'gold', 'diamonds', 'pickaxe', 'grass', 'poro'].includes(savedDeck)) deckTheme = savedDeck;
+                if (['red', 'blue', 'emerald', '67', 'animals', 'beer', 'retro', 'rainbow', 'gold', 'diamonds', 'pickaxe', 'grass'].includes(savedDeck)) deckTheme = savedDeck;
                 if (savedVolume !== null) {
                     const parsed = parseInt(savedVolume, 10);
                     if (!isNaN(parsed)) soundVolume = Math.min(1, Math.max(0, parsed / 100));
@@ -1879,7 +1874,7 @@
 
         function isPremiumTheme(theme, kind) {
             const tablePremium = ['hearts', '67', 'animals', 'beer', 'retro', 'rainbow', 'blackwood', 'brownwood', 'glass', 'minecraft', 'roblox', 'fortnite', 'lol'];
-            const deckPremium = ['67', 'animals', 'beer', 'retro', 'rainbow', 'gold', 'diamonds', 'pickaxe', 'grass', 'poro'];
+            const deckPremium = ['67', 'animals', 'beer', 'retro', 'rainbow', 'gold', 'diamonds', 'pickaxe', 'grass'];
             return kind === 'table' ? tablePremium.includes(theme) : deckPremium.includes(theme);
         }
 
@@ -1902,7 +1897,7 @@
         }
 
         function setDeckTheme(theme) {
-            const valid = ['red', 'blue', 'emerald', '67', 'animals', 'beer', 'retro', 'rainbow', 'gold', 'diamonds', 'pickaxe', 'grass', 'poro'].includes(theme);
+            const valid = ['red', 'blue', 'emerald', '67', 'animals', 'beer', 'retro', 'rainbow', 'gold', 'diamonds', 'pickaxe', 'grass'].includes(theme);
             if (!valid) theme = 'red';
             if (isPremiumTheme(theme, 'deck') && playerStats.gamesPlayed < 20) {
                 setThemeFeedback('deck', currentLang === 'en' ? 'Premium card backs unlock after 20 games.' : 'Premiové zadní strany se odemknou po 20 odehraných hrách.');
@@ -1953,7 +1948,7 @@
         }
 
         function syncThemeUI() {
-            document.body.classList.remove('table-blue', 'table-burgundy', 'table-hearts', 'table-67', 'table-animals', 'table-beer', 'table-retro', 'table-rainbow', 'table-blackwood', 'table-brownwood', 'table-glass', 'table-minecraft', 'table-roblox', 'table-fortnite', 'table-lol', 'deck-blue', 'deck-emerald', 'deck-67', 'deck-animals', 'deck-beer', 'deck-retro', 'deck-rainbow', 'deck-gold', 'deck-diamonds', 'deck-pickaxe', 'deck-grass', 'deck-poro');
+            document.body.classList.remove('table-blue', 'table-burgundy', 'table-hearts', 'table-67', 'table-animals', 'table-beer', 'table-retro', 'table-rainbow', 'table-blackwood', 'table-brownwood', 'table-glass', 'table-minecraft', 'table-roblox', 'table-fortnite', 'table-lol', 'deck-blue', 'deck-emerald', 'deck-67', 'deck-animals', 'deck-beer', 'deck-retro', 'deck-rainbow', 'deck-gold', 'deck-diamonds', 'deck-pickaxe', 'deck-grass');
             if (tableTheme === 'blue') document.body.classList.add('table-blue');
             if (tableTheme === 'burgundy') document.body.classList.add('table-burgundy');
             if (tableTheme === 'hearts') document.body.classList.add('table-hearts');
@@ -1980,7 +1975,6 @@
             if (deckTheme === 'diamonds') document.body.classList.add('deck-diamonds');
             if (deckTheme === 'pickaxe') document.body.classList.add('deck-pickaxe');
             if (deckTheme === 'grass') document.body.classList.add('deck-grass');
-            if (deckTheme === 'poro') document.body.classList.add('deck-poro');
             updateTableDecor(tableTheme);
 
             document.querySelectorAll('.table-theme-btn').forEach(btn => {
@@ -2163,8 +2157,8 @@
             document.getElementById('table-blue-label').textContent = dict.tableBlue;
             document.getElementById('table-burgundy-label').textContent = dict.tableBurgundy;
             const tablePremiumLabels = currentLang === 'en'
-                ? { hearts: 'Hearts', 67: '67', animals: 'Animals', beer: 'Beer table', retro: 'Retro', rainbow: 'Rainbow', blackwood: 'Black wood', brownwood: 'Brown wood', glass: 'Glass table', minecraft: 'Minecraft', roblox: 'Roblox', fortnite: 'Fortnite', lol: 'League of Legends' }
-                : { hearts: 'Srdíčka', 67: '67', animals: 'Zvířátka', beer: 'Pivní stůl', retro: 'Retro', rainbow: 'Duha', blackwood: 'Černé dřevo', brownwood: 'Hnědé dřevo', glass: 'Skleněný stůl', minecraft: 'Minecraft', roblox: 'Roblox', fortnite: 'Fortnite', lol: 'League of Legends' };
+                ? { hearts: 'Hearts', 67: '67', animals: 'Animals', beer: 'Beer table', retro: 'Retro', rainbow: 'Rainbow', blackwood: 'Black wood', brownwood: 'Brown wood', glass: 'Diamond table', minecraft: 'Minecraft', roblox: 'Blocky', fortnite: 'Lightning', lol: 'Battle' }
+                : { hearts: 'Srdíčka', 67: '67', animals: 'Zvířátka', beer: 'Pivní stůl', retro: 'Retro', rainbow: 'Duha', blackwood: 'Černé dřevo', brownwood: 'Hnědé dřevo', glass: 'Diamantový stůl', minecraft: 'Minecraft', roblox: 'Blocky', fortnite: 'Blesk', lol: 'Boj' };
             Object.entries(tablePremiumLabels).forEach(([key, value]) => {
                 const el = document.getElementById(`table-${key}-label`);
                 if (el) el.textContent = value;
@@ -2180,8 +2174,8 @@
             document.getElementById('deck-blue-label').textContent = dict.deckBlue;
             document.getElementById('deck-emerald-label').textContent = dict.deckEmerald;
             const deckPremiumLabels = currentLang === 'en'
-                ? { 67: '67', animals: 'Animals', beer: 'Beer', retro: 'Retro', rainbow: 'Rainbow', gold: 'Gold', diamonds: 'Diamonds', pickaxe: 'Diamond pickaxe', grass: 'Grass block', poro: 'Poro' }
-                : { 67: '67', animals: 'Zvířátka', beer: 'Pivo', retro: 'Retro', rainbow: 'Duha', gold: 'Zlato', diamonds: 'Diamanty', pickaxe: 'Diamantový krumpáč', grass: 'Grass block', poro: 'Poro' };
+                ? { 67: '67', animals: 'Animals', beer: 'Beer', retro: 'Retro', rainbow: 'Rainbow', gold: 'Gold', diamonds: 'Diamonds', pickaxe: 'Diamond pickaxe', grass: 'Grass block' }
+                : { 67: '67', animals: 'Zvířátka', beer: 'Pivo', retro: 'Retro', rainbow: 'Duha', gold: 'Zlato', diamonds: 'Diamanty', pickaxe: 'Diamantový krumpáč', grass: 'Grass block' };
             Object.entries(deckPremiumLabels).forEach(([key, value]) => {
                 const el = document.getElementById(`deck-${key}-label`);
                 if (el) el.textContent = value;
