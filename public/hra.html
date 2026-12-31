@@ -2378,9 +2378,13 @@
                 openMainMenu('play');
                 return;
             }
-            const local = state.players.find(p => p.id === onlineMyId);
-            if (!local) return;
-            const ordered = [local, ...state.players.filter(p => p.id !== onlineMyId)];
+            const myPlayerId = state.myPlayerId || onlineMyId;
+            const local = state.players.find(p => p.id === myPlayerId);
+            if (!local) {
+                document.getElementById('online-status').textContent = 'Tento hráč nebyl nalezen v místnosti. Zkus se připojit znovu.';
+                return;
+            }
+            const ordered = [local, ...state.players.filter(p => p.id !== myPlayerId)];
             players = ordered.map((p, idx) => ({
                 id: p.id,
                 name: p.name,
@@ -2410,7 +2414,7 @@
             render();
             updateTurnTimerBadge();
             if (!gameOver) {
-                const activePlayer = ordered[currentTurnIndex];
+                const activePlayer = players[currentTurnIndex];
                 if (currentTurnIndex === 0) setMessage(t().turnPlayer);
                 else {
                     const activeName = activePlayer ? getPlayerDisplayName(activePlayer) : '';
