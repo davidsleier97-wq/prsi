@@ -417,11 +417,8 @@
                     <div class="flex items-center justify-between">
                         <div>
                             <div id="play-online-title" class="font-bold text-base">🌐 Hrát online</div>
-                            <div id="play-online-desc" class="text-xs text-white/65">Najít volný stůl (náhled lobby)</div>
+                            <div id="play-online-desc" class="text-xs text-white/65">Vytvoř místnost nebo se připoj kódem.</div>
                         </div>
-                        <button id="online-match-btn" onclick="openOnlineLobby()" class="bg-sky-500 hover:bg-sky-400 text-stone-950 font-bold text-xs px-3.5 py-1.5 rounded-lg cursor-pointer">
-                            Hrát online
-                        </button>
                     </div>
                     <div id="online-status" class="text-xs text-white/70">Vytvoř místnost nebo se připoj kódem.</div>
                     <div id="online-controls" class="grid sm:grid-cols-2 gap-2">
@@ -1865,11 +1862,9 @@
             document.getElementById('play-bot-desc').textContent = dict.playBotDesc;
             document.getElementById('play-bot-start-label').textContent = dict.playBotStart;
             document.getElementById('play-online-title').textContent = dict.playOnlineTitle;
-            document.getElementById('play-online-desc').textContent = dict.playOnlineDesc;
-            if (!matchmakingTimer) {
-                document.getElementById('online-match-btn').textContent = dict.searchBtn;
-                document.getElementById('online-status').textContent = dict.onlineIdle;
-            }
+            document.getElementById('play-online-desc').textContent = currentLang === 'en'
+                ? 'Create a room or join with a code.'
+                : 'Vytvoř místnost nebo se připoj kódem.';
             document.getElementById('play-back-btn').textContent = dict.backToMenu;
             document.getElementById('settings-back-btn').textContent = dict.backToMenu;
             document.getElementById('profile-back-btn').textContent = dict.backToMenu;
