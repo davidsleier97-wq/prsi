@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prší — Online multiplayer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <style>
+    body { background: #17221b; }
+    .card { width: 74px; height: 108px; border-radius: 10px; border: 2px solid #e7e2d4; background: #faf7ef; color: #1f2937; box-shadow: 0 5px 14px #0008; }
+    .card.red { color: #b91c1c; }
+    .card.playable { cursor: pointer; transform: translateY(0); transition: .15s; }
+    .card.playable:hover { transform: translateY(-10px); border-color: #f59e0b; }
+    .card.disabled { opacity: .55; cursor: default; }
+    .suit { font-size: 28px; line-height: 1; }
+    .rank { font-size: 22px; font-weight: 900; }
+    .top-card { width: 92px; height: 132px; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body class="min-h-screen text-white font-sans p-4 md:p-8">
+  <main class="max-w-5xl mx-auto space-y-5">
+    <header class="flex items-center justify-between gap-3">
+      <div>
+        <div class="text-xs text-amber-300 font-bold uppercase tracking-widest">Prší online</div>
+        <h1 class="text-2xl md:text-3xl font-black">Místnost 2–4 hráčů</h1>
+      </div>
+      <a href="./hra.html" class="bg-white/10 hover:bg-white/15 px-4 py-2 rounded-xl text-sm font-bold">← Zpět do hry</a>
+    </header>
+
+    <section id="connection-banner" class="hidden bg-red-900/70 border border-red-300/40 rounded-xl px-4 py-3 text-sm"></section>
+
+    <section id="lobby" class="bg-stone-900/95 border border-amber-300/30 rounded-2xl p-5 space-y-5">
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="bg-white/5 border border-white/10 rounded-xl p-4 space-y-3">
+          <h2 class="font-black text-lg">Vytvořit místnost</h2>
+          <p class="text-sm text-white/65">Server vytvoří 6znakový kód. Ty budeš host.</p>
+          <button id="create-btn" class="w-full bg-amber-400 hover:bg-amber-300 text-stone-950 font-black py-3 rounded-xl">Vytvořit místnost</button>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-xl p-4 space-y-3">
+          <h2 class="font-black text-lg">Připojit se kódem</h2>
+          <input id="join-code" maxlength="6" placeholder="ABC123" class="w-full bg-black/40 border border-white/15 rounded-xl px-4 py-3 text-xl uppercase font-mono tracking-widest text-amber-200">
+          <button id="join-btn" class="w-full bg-sky-500 hover:bg-sky-400 text-stone-950 font-black py-3 rounded-xl">Připojit se</button>
+        </div>
+      </div>
+      <div id="lobby-error" class="hidden bg-red-950/70 border border-red-400/40 rounded-xl px-4 py-3 text-sm"></div>
+      <div id="room-panel" class="hidden space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <div class="text-xs text-white/60">Kód místnosti</div>
+            <div id="room-code" class="text-3xl font-mono font-black text-amber-300 tracking-widest"></div>
+          </div>
+          <div class="flex gap-2">
+            <button id="copy-btn" class="bg-white/10 hover:bg-white/15 px-4 py-2 rounded-xl font-bold">Kopírovat odkaz</button>
+            <button id="start-btn" class="hidden bg-emerald-500 hover:bg-emerald-400 text-stone-950 px-5 py-2 rounded-xl font-black">Spustit hru</button>
+          </div>
+        </div>
+        <div id="lobby-players" class="grid sm:grid-cols-2 gap-3"></div>
+        <div id="start-help" class="text-sm text-white/65">Host může spustit partii po připojení alespoň 2 hráčů.</div>
+      </div>
+    </section>
+
+    <section id="game" class="hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-stone-900/95 border border-white/10 rounded-xl px-4 py-3">
+        <div><span class="text-white/60 text-sm">Kód</span> <b id="game-code" class="text-amber-300 font-mono tracking-widest"></b></div>
+        <div id="turn-label" class="font-black text-amber-300"></div>
+        <div id="timer-label" class="font-mono text-sm text-white/70"></div>
+      </div>
+      <div class="bg-emerald-900/80 border border-emerald-300/20 rounded-2xl p-4 min-h-[210px]">
+        <div id="other-players" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-5"></div>
+        <div class="flex items-center justify-center gap-8">
+          <div class="text-center">
+            <div class="text-xs text-white/60 mb-2">Balíček</div>
+            <div id="deck-pile" class="w-[92px] h-[132px] rounded-xl bg-red-800 border-2 border-white/70 shadow-xl flex items-center justify-center text-3xl">🂠</div>
+            <div id="deck-count" class="text-xs text-white/60 mt-2"></div>
+          </div>
+          <div class="text-center">
+            <div class="text-xs text-white/60 mb-2">Vrchní karta</div>
+            <div id="top-card" class="top-card card mx-auto flex flex-col items-center justify-center"></div>
+            <div id="active-suit" class="text-xs text-white/70 mt-2"></div>
+          </div>
+        </div>
+      </div>
+      <div id="event-label" class="min-h-[24px] text-center text-sm text-amber-200"></div>
+      <div class="flex justify-center gap-3">
+        <button id="draw-btn" class="bg-sky-500 hover:bg-sky-400 text-stone-950 font-black px-5 py-2.5 rounded-xl">Líznout</button>
+        <button id="stand-btn" class="hidden bg-amber-400 hover:bg-amber-300 text-stone-950 font-black px-5 py-2.5 rounded-xl">Stojím kolo</button>
+      </div>
+      <div class="bg-stone-900/95 border border-white/10 rounded-2xl p-4">
+        <div class="text-sm text-white/60 mb-3">Tvoje karty</div>
+        <div id="my-hand" class="flex justify-center items-end flex-wrap gap-2 min-h-[120px]"></div>
+      </div>
+      <div id="game-over" class="hidden bg-amber-400 text-stone-950 rounded-xl p-4 text-center font-black"></div>
+    </section>
+  </main>
+
+  <div id="suit-modal" class="hidden fixed inset-0 bg-black/75 items-center justify-center p-4 z-50">
+    <div class="bg-stone-900 border border-amber-300/40 rounded-2xl p-6 text-center space-y-4">
+      <h2 class="text-xl font-black">Královna — zvol barvu</h2>
+      <div class="grid grid-cols-2 gap-3">
+        <button data-suit="srdce" class="bg-white/10 hover:bg-white/20 p-4 rounded-xl text-3xl">♥</button>
+        <button data-suit="kule" class="bg-white/10 hover:bg-white/20 p-4 rounded-xl text-3xl">♦</button>
+        <button data-suit="listy" class="bg-white/10 hover:bg-white/20 p-4 rounded-xl text-3xl">♣</button>
+        <button data-suit="zaludy" class="bg-white/10 hover:bg-white/20 p-4 rounded-xl text-3xl">♠</button>
+      </div>
+      <button id="cancel-queen" class="text-sm text-white/60">Zrušit výběr</button>
+    </div>
+  </div>
+
+  <script>
+    const socket = io();
+    const SUIT_SYMBOLS = { srdce: '♥', kule: '♦', listy: '♣', zaludy: '♠' };
+    const SUIT_NAMES = { srdce: 'srdce', kule: 'kule', listy: 'listy', zaludy: 'zaludy' };
+    const profileName = localStorage.getItem('prsi_nick_v1') || 'Hráč';
+    const profileAvatar = localStorage.getItem('prsi_avatar_v1') || '🧑';
+    let state = null;
+    let myId = null;
+    let pendingQueenIndex = null;
+
+    const $ = (id) => document.getElementById(id);
+    const errorBox = $('lobby-error');
+    const connectionBanner = $('connection-banner');
+
+    function showError(message) {
+      errorBox.textContent = message;
+      errorBox.classList.remove('hidden');
+    }
+
+    function clearError() { errorBox.classList.add('hidden'); }
+
+    function cardHtml(card, playable, index) {
+      const red = card.suit === 'srdce' || card.suit === 'kule';
+      const cls = playable ? 'playable' : 'disabled';
+      return `<button ${playable ? `onclick="playCard(${index})"` : ''} class="card ${red ? 'red' : ''} ${cls} flex flex-col items-center justify-center"><span class="rank">${card.rank}</span><span class="suit">${SUIT_SYMBOLS[card.suit]}</span></button>`;
+    }
+
+    function canPlay(card) {
+      if (!state || !state.started || state.gameOver || state.currentTurnId !== myId) return false;
+      if (state.sevenPenalty > 0) return card.rank === '7';
+      if (state.acePending) return card.rank === 'A';
+      if (card.rank === 'Q') return true;
+      return card.suit === state.activeSuit || card.rank === state.topCard?.rank;
+    }
+
+    function renderCard(container, card) {
+      if (!card) { container.innerHTML = ''; return; }
+      const red = card.suit === 'srdce' || card.suit === 'kule';
+      container.className = `top-card card ${red ? 'red' : ''} mx-auto flex flex-col items-center justify-center`;
+      container.innerHTML = `<span class="rank">${card.rank}</span><span class="suit">${SUIT_SYMBOLS[card.suit]}</span>`;
+    }
+
+    function renderLobby() {
+      $('room-panel').classList.remove('hidden');
+      $('room-code').textContent = state.code;
+      $('game-code').textContent = state.code;
+      const isHost = state.hostId === myId;
+      $('start-btn').classList.toggle('hidden', !isHost);
+      $('start-btn').disabled = state.players.length < 2;
+      $('start-btn').className = state.players.length < 2
+        ? 'hidden bg-emerald-500 text-stone-950 px-5 py-2 rounded-xl font-black opacity-50'
+        : 'bg-emerald-500 hover:bg-emerald-400 text-stone-950 px-5 py-2 rounded-xl font-black';
+      $('start-help').textContent = isHost
+        ? (state.players.length < 2 ? 'Připojí se alespoň jeden další hráč.' : 'Můžeš spustit partii.')
+        : 'Čekáš na hosta.';
+      $('lobby-players').innerHTML = state.players.map(p => `<div class="bg-white/5 border border-white/10 rounded-xl p-3 flex items-center gap-3"><span class="text-3xl">${p.avatar}</span><div><div class="font-black">${p.name}${p.id === myId ? ' (ty)' : ''}</div><div class="text-xs text-white/60">${p.id === state.hostId ? 'Host' : 'Hráč'} · ${p.cardCount} karet</div></div></div>`).join('');
+    }
+
+    function renderGame() {
+      $('lobby').classList.add('hidden');
+      $('game').classList.remove('hidden');
+      $('game-code').textContent = state.code;
+      const current = state.players.find(p => p.id === state.currentTurnId);
+      $('turn-label').textContent = state.currentTurnId === myId ? 'Tvoje kolo' : `Na tahu: ${current?.name || '—'}`;
+      $('timer-label').textContent = `Čas: ${state.turnTimeLeft}s`;
+      $('deck-count').textContent = `${state.deckCount} karet`;
+      renderCard($('top-card'), state.topCard);
+      $('active-suit').textContent = state.activeSuit ? `Aktivní barva: ${SUIT_NAMES[state.activeSuit]}` : '';
+      $('event-label').textContent = eventText(state.lastEvent);
+      $('other-players').innerHTML = state.players.filter(p => p.id !== myId).map(p => `<div class="bg-black/20 border border-white/10 rounded-xl p-3"><div class="font-black">${p.avatar} ${p.name}</div><div class="text-xs text-white/60">${p.cardCount} karet · ${p.finished ? 'dokončil' : p.id === state.currentTurnId ? 'na tahu' : 'čeká'}</div></div>`).join('');
+      $('my-hand').innerHTML = state.myHand.map((c, i) => cardHtml(c, canPlay(c), i)).join('');
+      const myTurn = state.currentTurnId === myId && !state.gameOver;
+      $('draw-btn').disabled = !myTurn || state.acePending;
+      $('draw-btn').className = !myTurn || state.acePending ? 'bg-sky-500 text-stone-950 font-black px-5 py-2.5 rounded-xl opacity-40' : 'bg-sky-500 hover:bg-sky-400 text-stone-950 font-black px-5 py-2.5 rounded-xl';
+      $('stand-btn').classList.toggle('hidden', !myTurn || !state.acePending);
+      $('game-over').classList.toggle('hidden', !state.gameOver);
+      if (state.gameOver) {
+        const winner = state.players.find(p => p.id === state.lastWinnerId);
+        $('game-over').textContent = winner ? `${winner.avatar} ${winner.name} vyhrál!` : 'Konec kola.';
+      }
+    }
+
+    function eventText(e) {
+      if (!e) return '';
+      if (e.type === 'gameStarted') return 'Hra začala.';
+      if (e.type === 'playedCard') return `${e.actorName} položil ${e.card.rank}${SUIT_SYMBOLS[e.card.suit]}.`;
+      if (e.type === 'drewPenalty') return `${e.actorName} si líznul ${e.count} karet (trest).`;
+      if (e.type === 'drewOne') return `${e.actorName} si líznul ${e.count} kartu.`;
+      if (e.type === 'stoodTurn') return `${e.actorName} stojí kolo.`;
+      if (e.type === 'reshuffled') return 'Balíček byl zamíchán.';
+      if (e.type === 'gameOver') return 'Konec kola.';
+      if (e.type === 'continued') return 'Pokračuje další kolo.';
+      return '';
+    }
+
+    function applyState(next) {
+      state = next;
+      myId = socket.id;
+      clearError();
+      if (next.started) renderGame();
+      else renderLobby();
+    }
+
+    function playCard(index) {
+      const card = state.myHand[index];
+      if (!card || !canPlay(card)) return;
+      if (card.rank === 'Q') { pendingQueenIndex = index; $('suit-modal').classList.remove('hidden'); $('suit-modal').classList.add('flex'); return; }
+      socket.emit('playCard', { cardIndex: index, chosenSuit: card.suit });
+    }
+
+    function join(code) {
+      const clean = (code || '').trim().toUpperCase();
+      if (!clean) return showError('Zadej kód místnosti.');
+      socket.emit('joinRoom', { code: clean, name: profileName, avatar: profileAvatar });
+    }
+
+    socket.on('connect', () => {
+      myId = socket.id;
+      connectionBanner.classList.add('hidden');
+      const queryCode = new URLSearchParams(location.search).get('room');
+      if (queryCode) join(queryCode);
+    });
+
+    socket.on('disconnect', () => {
+      connectionBanner.textContent = 'Připojení bylo ztraceno. Server odstraní hráče při dlouhém odpojení; obnov připojení a vytvoř/připoj se znovu.';
+      connectionBanner.classList.remove('hidden');
+    });
+
+    socket.on('mpState', applyState);
+    socket.on('mpTimer', ({ turnTimeLeft }) => { if (state) { state.turnTimeLeft = turnTimeLeft; renderGame(); } });
+    socket.on('mpError', showError);
+
+    $('create-btn').onclick = () => { clearError(); socket.emit('createRoom', { name: profileName, avatar: profileAvatar }); };
+    $('join-btn').onclick = () => join($('join-code').value);
+    $('start-btn').onclick = () => socket.emit('startGame');
+    $('draw-btn').onclick = () => socket.emit('drawCard');
+    $('stand-btn').onclick = () => socket.emit('stand');
+    $('copy-btn').onclick = async () => {
+      const url = `${location.origin}${location.pathname}?room=${state.code}`;
+      try { await navigator.clipboard.writeText(url); } catch (_) { prompt('Zkopíruj odkaz:', url); }
+    };
+    $('cancel-queen').onclick = () => { pendingQueenIndex = null; $('suit-modal').classList.add('hidden'); $('suit-modal').classList.remove('flex'); };
+    document.querySelectorAll('[data-suit]').forEach(btn => btn.onclick = () => {
+      if (pendingQueenIndex === null) return;
+      socket.emit('playCard', { cardIndex: pendingQueenIndex, chosenSuit: btn.dataset.suit });
+      pendingQueenIndex = null;
+      $('suit-modal').classList.add('hidden');
+      $('suit-modal').classList.remove('flex');
+    });
+  </script>
+</body>
+</html>

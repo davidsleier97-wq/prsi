@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prší — Tradiční karetní hra</title>
+  <meta name="theme-color" content="#1e5631" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-emerald-950 text-white flex items-center justify-center p-6">
+  <div class="max-w-lg w-full bg-stone-900/90 border border-amber-400/40 rounded-3xl p-8 text-center space-y-5 shadow-2xl">
+    <div class="text-5xl">🂡</div>
+    <h1 class="text-3xl font-black tracking-tight text-amber-300">PRŠÍ</h1>
+    <p class="text-sm text-white/80">
+      Oddělený web a plnohodnotná hra v <code class="text-amber-200">hra.html</code> se zachovanými pravidly, SVG kartami a online místnostmi bez botů.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+      <a href="./hra.html" class="bg-amber-400 hover:bg-amber-300 text-stone-950 font-black px-6 py-3 rounded-2xl transition">
+        ▶ Otevřít hru
+      </a>
+    </div>
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const room = params.get('room');
+    if (room) {
+      window.location.replace('./hra.html?room=' + encodeURIComponent(room.toUpperCase()));
+    }
+  </script>
+</body>
+</html>
