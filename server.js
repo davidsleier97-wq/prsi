@@ -220,7 +220,10 @@ function performDrawForPlayer(room, playerIdx, isTimeout = false) {
 function startRoomTurnTimer(room) {
     clearRoomTimer(room);
     if (!room.started || room.gameOver) return;
-    room.turnTimeLeft = TURN_TIME_LIMIT;
+    const currentPlayer = room.players[room.currentTurnIndex];
+    room.turnTimeLeft = currentPlayer?.isBot
+        ? Math.floor(Math.random() * 3) + 2
+        : TURN_TIME_LIMIT;
 
     room.turnTimer = setInterval(() => {
         if (!room.started || room.gameOver) {
