@@ -121,6 +121,7 @@ function broadcastRoom(room) {
         io.to(p.id).emit('mpState', {
             code: room.code,
             hostId: room.hostId,
+            myPlayerId: p.id,
             started: room.started,
             gameOver: room.gameOver,
             lastWinnerId: room.lastWinnerId,
