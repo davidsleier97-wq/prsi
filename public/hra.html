@@ -2409,6 +2409,14 @@
             shouldAnimateDiscard = state.lastEvent?.type === 'playedCard';
             render();
             updateTurnTimerBadge();
+            if (!gameOver) {
+                const activePlayer = ordered[currentTurnIndex];
+                if (currentTurnIndex === 0) setMessage(t().turnPlayer);
+                else {
+                    const activeName = activePlayer ? getPlayerDisplayName(activePlayer) : '';
+                    setMessage(currentLang === 'en' ? `${activeName}'s turn.` : `${activeName} je na tahu.`);
+                }
+            }
             document.getElementById('gameover-modal').classList.add('hidden');
             document.getElementById('restart-vote-modal').classList.add('hidden');
             closeMainMenu();
