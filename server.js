@@ -20,7 +20,7 @@ function sendPublicFile(fileName, req, res) {
     });
 }
 
-app.get('/', (req, res) => res.redirect('/hra.html?online=1'));
+app.get('/', (req, res) => sendPublicFile('index.html', req, res));
 app.get('/hra.html', (req, res) => sendPublicFile('hra.html', req, res));
 app.get('/public.html', (req, res) => sendPublicFile('public.html', req, res));
 app.get('/multiplayer.html', (req, res) => sendPublicFile('multiplayer.html', req, res));
