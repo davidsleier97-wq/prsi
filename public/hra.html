@@ -499,6 +499,9 @@
             <button id="menu-open-btn" onclick="openMainMenu()" class="bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-200 px-3 py-1 rounded-full text-xs transition cursor-pointer">
                 ☰ Menu
             </button>
+            <button id="leave-game-btn" onclick="leaveGameToMenu()" class="bg-red-600/25 hover:bg-red-600/40 border border-red-400/40 text-red-100 px-3 py-1 rounded-full text-xs transition cursor-pointer">
+                ← Zpět do menu
+            </button>
         </div>
         <div id="player-hand" class="flex justify-center items-end flex-nowrap w-full max-w-4xl overflow-x-auto px-6 pt-10 pb-3 min-h-[175px]"></div>
     </div>
@@ -2283,6 +2286,7 @@
                 localStorage.setItem('prsi_online_room_v1', code);
             });
             onlineSocket.on('mpState', applyOnlineState);
+            onlineSocket.on('mpPlayerLeft', handleOnlinePlayerLeft);
             onlineSocket.on('mpRestartRequest', ({ requesterId, requesterName, isRequester }) => {
                 const modal = document.getElementById('restart-vote-modal');
                 const actions = document.getElementById('restart-vote-actions');
@@ -2335,6 +2339,34 @@
 
         function startOnlineGame() {
             if (onlineSocket) onlineSocket.emit('startGame');
+        }
+
+        function handleOnlinePlayerLeft({ name = '' } = {}) {
+            onlineMode = false;
+            onlineState = null;
+            onlineRoomCode = '';
+            onlineSessionToken = '';
+            onlineMyId = null;
+            hasStartedGame = false;
+            gameOver = false;
+            clearTurnTimer();
+            clearQueenTimer();
+            try {
+                localStorage.removeItem('prsi_online_session_v1');
+                localStorage.removeItem('prsi_online_room_v1');
+            } catch (e) {}
+            document.getElementById('gameover-modal').classList.add('hidden');
+            document.getElementById('restart-vote-modal').classList.add('hidden');
+            document.getElementById('online-controls').classList.remove('hidden');
+            document.getElementById('online-room-panel').classList.add('hidden');
+            document.getElementById('online-room-code').textContent = '';
+            document.getElementById('online-lobby-players').innerHTML = '';
+            document.getElementById('online-fill-bots-wrap').classList.add('hidden');
+            document.getElementById('online-start-btn').classList.add('hidden');
+            openMainMenu('play');
+            document.getElementById('online-status').textContent = name
+                ? `${name} opustil hru.`
+                : 'Hráč opustil hru.';
         }
 
         function setFillBots(enabled) {
@@ -2446,6 +2478,28 @@
             renderVoteModal();
             document.getElementById('gameover-modal').classList.remove('hidden');
             updateTurnTimerBadge();
+        }
+
+        function leaveGameToMenu() {
+            if (onlineMode && onlineSocket) {
+                onlineSocket.emit('leaveGame');
+                handleOnlinePlayerLeft({ name: '' });
+                return;
+            }
+            clearTurnTimer();
+            clearQueenTimer();
+            hasStartedGame = false;
+            gameOver = false;
+            onlineMode = false;
+            players = [];
+            deck = [];
+            discardPile = [];
+            activeSuit = null;
+            currentTurnIndex = 0;
+            document.getElementById('gameover-modal').classList.add('hidden');
+            document.getElementById('restart-vote-modal').classList.add('hidden');
+            render();
+            openMainMenu('root');
         }
 
         function openMainMenu(section = 'root') {
@@ -3071,9 +3125,7 @@
         }
 
         function goToMainMenuFromGameOver() {
-            if (onlineMode) return;
-            document.getElementById('gameover-modal').classList.add('hidden');
-            openMainMenu('root');
+            leaveGameToMenu();
         }
 
         function checkGameOver() {
