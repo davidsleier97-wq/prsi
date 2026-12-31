@@ -9,6 +9,22 @@ const server = http.createServer(app);
 const io = new Server(server, { cors: { origin: '*' } });
 
 app.use(express.static(path.join(__dirname, 'public')));
+function sendPublicFile(fileName, req, res) {
+    const publicPath = path.join(__dirname, 'public', fileName);
+    const rootPath = path.join(__dirname, fileName);
+    res.sendFile(publicPath, (publicError) => {
+        if (!publicError) return;
+        res.sendFile(rootPath, (rootError) => {
+            if (rootError) res.status(404).send(`Cannot GET /${fileName}`);
+        });
+    });
+}
+
+app.get('/', (req, res) => res.redirect('/hra.html?online=1'));
+app.get('/hra.html', (req, res) => sendPublicFile('hra.html', req, res));
+app.get('/public.html', (req, res) => sendPublicFile('public.html', req, res));
+app.get('/multiplayer.html', (req, res) => sendPublicFile('multiplayer.html', req, res));
+app.get('/sw.js', (req, res) => sendPublicFile('sw.js', req, res));
 
 const SUITS = ['srdce', 'kule', 'listy', 'zaludy'];
 const RANKS = ['7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
