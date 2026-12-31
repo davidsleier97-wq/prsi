@@ -416,22 +416,6 @@
                 <div class="bg-white/5 border border-white/15 rounded-2xl p-4 space-y-2.5">
                     <div class="flex items-center justify-between">
                         <div>
-                            <div id="play-invite-title" class="font-bold text-base">📨 Pozvat hráče</div>
-                            <div id="play-invite-desc" class="text-xs text-white/65">Sdílej odkaz nebo kód místnosti</div>
-                        </div>
-                        <button id="copy-invite-btn" onclick="copyInviteLink()" class="bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-xs px-3 py-1.5 rounded-lg cursor-pointer">
-                            Kopírovat
-                        </button>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <input id="invite-link-input" type="text" readonly class="w-full bg-black/40 border border-white/15 rounded-lg px-3 py-1.5 text-xs text-amber-200 font-mono" value="">
-                    </div>
-                    <div id="invite-feedback" class="text-xs text-emerald-300 min-h-[16px]"></div>
-                </div>
-
-                <div class="bg-white/5 border border-white/15 rounded-2xl p-4 space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <div>
                             <div id="play-online-title" class="font-bold text-base">🌐 Hrát online</div>
                             <div id="play-online-desc" class="text-xs text-white/65">Najít volný stůl (náhled lobby)</div>
                         </div>
@@ -1880,9 +1864,6 @@
             document.getElementById('play-bot-title').textContent = dict.playBotTitle;
             document.getElementById('play-bot-desc').textContent = dict.playBotDesc;
             document.getElementById('play-bot-start-label').textContent = dict.playBotStart;
-            document.getElementById('play-invite-title').textContent = dict.playInviteTitle;
-            document.getElementById('play-invite-desc').textContent = dict.playInviteDesc;
-            document.getElementById('copy-invite-btn').textContent = dict.copyBtn;
             document.getElementById('play-online-title').textContent = dict.playOnlineTitle;
             document.getElementById('play-online-desc').textContent = dict.playOnlineDesc;
             if (!matchmakingTimer) {
