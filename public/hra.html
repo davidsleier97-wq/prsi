@@ -975,6 +975,7 @@
         let soundVolume = 0.8;
         let hapticsEnabled = true;
         let audioCtx = null;
+        let audioMasterGain = null;
 
         function triggerHaptic(pattern) {
             if (!hapticsEnabled) return;
@@ -989,10 +990,27 @@
             if (!audioCtx) {
                 const AudioContextClass = window.AudioContext || window.webkitAudioContext;
                 audioCtx = new AudioContextClass();
+                const compressor = audioCtx.createDynamicsCompressor();
+                compressor.threshold.setValueAtTime(-12, audioCtx.currentTime);
+                compressor.knee.setValueAtTime(18, audioCtx.currentTime);
+                compressor.ratio.setValueAtTime(8, audioCtx.currentTime);
+                compressor.attack.setValueAtTime(0.003, audioCtx.currentTime);
+                compressor.release.setValueAtTime(0.25, audioCtx.currentTime);
+                audioMasterGain = audioCtx.createGain();
+                audioMasterGain.gain.setValueAtTime(2.2, audioCtx.currentTime);
+                audioMasterGain.connect(compressor);
+                compressor.connect(audioCtx.destination);
             }
             if (audioCtx.state === 'suspended') audioCtx.resume();
             return audioCtx;
         }
+
+        function unlockAudioContext() {
+            const ctx = getAudioCtx();
+            if (ctx.state === 'suspended') ctx.resume();
+        }
+
+        document.addEventListener('pointerdown', unlockAudioContext, { once: true });
 
         function playCardPlaceSound() {
             if (!soundEnabled || soundVolume <= 0) return;
@@ -1014,7 +1032,7 @@
                 slideGain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
                 slideSrc.connect(slideFilter);
                 slideFilter.connect(slideGain);
-                slideGain.connect(ctx.destination);
+                slideGain.connect(audioMasterGain);
                 slideSrc.start(now);
             } catch (e) {}
         }
@@ -1040,7 +1058,7 @@
                 gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
                 noise.connect(filter);
                 filter.connect(gain);
-                gain.connect(ctx.destination);
+                gain.connect(audioMasterGain);
                 noise.start(now);
             } catch (e) {}
         }
@@ -1058,7 +1076,7 @@
                 g.gain.setValueAtTime(0.42 * soundVolume, now);
                 g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
                 o.connect(g);
-                g.connect(ctx.destination);
+                g.connect(audioMasterGain);
                 o.start(now);
                 o.stop(now + 0.19);
             } catch (e) {}
