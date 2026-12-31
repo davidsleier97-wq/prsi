@@ -9,6 +9,7 @@ const server = http.createServer(app);
 const io = new Server(server, { cors: { origin: '*' } });
 
 app.use(express.static(path.join(__dirname, 'public')));
+
 function sendPublicFile(fileName, req, res) {
     const publicPath = path.join(__dirname, 'public', fileName);
     const rootPath = path.join(__dirname, fileName);
@@ -20,7 +21,7 @@ function sendPublicFile(fileName, req, res) {
     });
 }
 
-app.get('/', (req, res) => sendPublicFile('index.html', req, res));
+app.get('/', (req, res) => res.redirect('/hra.html?online=1'));
 app.get('/hra.html', (req, res) => sendPublicFile('hra.html', req, res));
 app.get('/public.html', (req, res) => sendPublicFile('public.html', req, res));
 app.get('/multiplayer.html', (req, res) => sendPublicFile('multiplayer.html', req, res));
@@ -30,6 +31,7 @@ const SUITS = ['srdce', 'kule', 'listy', 'zaludy'];
 const RANKS = ['7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
 const TURN_TIME_LIMIT = 15;
 const REJOIN_GRACE_MS = 30000;
+const BOT_NAMES = ['Michael', 'David', 'Martin'];
 const rooms = new Map();
 
 function createSessionToken() {
@@ -130,6 +132,7 @@ function broadcastRoom(room) {
             currentTurnId: currentPlayer ? currentPlayer.id : null,
             turnTimeLeft: room.turnTimeLeft,
             roundVotes: room.roundVotes,
+            fillBots: room.fillBots,
             lastEvent: room.lastEvent,
             myHand: p.hand,
             players: room.players.map((pl) => ({
@@ -137,7 +140,9 @@ function broadcastRoom(room) {
                 name: pl.name,
                 avatar: pl.avatar,
                 cardCount: pl.hand.length,
-                finished: pl.finished
+                finished: pl.finished,
+                isBot: pl.isBot === true,
+                botIndex: pl.botIndex || 0
             }))
         });
     });
@@ -148,6 +153,9 @@ function finishRound(room, winnerIdx) {
     room.gameOver = true;
     room.lastWinnerId = room.players[winnerIdx]?.id || null;
     room.roundVotes = {};
+    room.players.forEach((p) => {
+        if (p.isBot) room.roundVotes[p.id] = room.players.filter((pl) => !pl.finished).length > 1 ? 'continue' : 'new';
+    });
     room.lastEvent = { type: 'gameOver', winnerId: room.lastWinnerId };
     broadcastRoom(room);
 }
@@ -244,8 +252,29 @@ function startRoomTurnTimer(room) {
     }, 1000);
 }
 
+function addBotsToRoom(room) {
+    if (!room.fillBots) return;
+    const botCount = 4 - room.players.length;
+    for (let i = 0; i < botCount; i++) {
+        const botIndex = room.players.filter((p) => p.isBot).length + 1;
+        room.players.push({
+            id: `bot-${room.code}-${botIndex}`,
+            name: BOT_NAMES[(botIndex - 1) % BOT_NAMES.length],
+            avatar: '🤖',
+            hand: [],
+            finished: false,
+            sessionToken: null,
+            disconnected: false,
+            disconnectTimer: null,
+            isBot: true,
+            botIndex
+        });
+    }
+}
+
 function resetAndStartRoom(room) {
     clearRoomTimer(room);
+    if (!room.players.some((p) => p.isBot)) addBotsToRoom(room);
     room.deck = createDeck();
     room.discardPile = [];
     room.sevenPenalty = 0;
@@ -332,6 +361,7 @@ io.on('connection', (socket) => {
             turnTimer: null,
             roundVotes: {},
             restartRequest: null,
+            fillBots: false,
             lastEvent: { type: 'lobbyCreated' },
             players: [{
                 id: socket.id,
@@ -373,6 +403,13 @@ io.on('connection', (socket) => {
         socket.join(cleanCode);
         socket.data.roomCode = cleanCode;
         socket.emit('mpSession', { token: sessionToken, code: cleanCode, playerId: socket.id });
+        broadcastRoom(room);
+    });
+
+    socket.on('setFillBots', ({ enabled } = {}) => {
+        const room = rooms.get(socket.data.roomCode);
+        if (!room || room.hostId !== socket.id || room.started) return;
+        room.fillBots = enabled === true;
         broadcastRoom(room);
     });
 
@@ -422,6 +459,7 @@ io.on('connection', (socket) => {
             votes: { [socket.id]: 'yes' }
         };
         room.players.forEach((p) => {
+            if (p.isBot) room.restartRequest.votes[p.id] = 'yes';
             io.to(p.id).emit('mpRestartRequest', {
                 requesterId: socket.id,
                 requesterName: requester.name,
