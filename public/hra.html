@@ -514,6 +514,10 @@
                     <p id="menu-subtitle" class="text-xs uppercase tracking-widest text-amber-400 font-semibold">Tradiční karetní hra</p>
                     <h1 id="menu-title" class="text-3xl font-black tracking-tight">PRŠÍ</h1>
                 </div>
+
+                <div id="player-left-toast" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-[70] bg-red-600 text-white font-extrabold px-5 py-3 rounded-2xl shadow-2xl border border-red-300/40 text-center">
+                    Hráč opustil hru.
+                </div>
                 <div class="flex flex-col items-end gap-1.5">
                     <div class="flex items-center gap-2">
                         <button type="button" onclick="openMenuSection('profile')" class="flex items-center gap-1.5 bg-white/10 hover:bg-amber-500/25 border border-white/15 hover:border-amber-400/60 px-2.5 py-1 rounded-full text-xs font-bold cursor-pointer transition" title="Otevřít profil a vzhled">
@@ -2305,11 +2309,16 @@
                 document.getElementById('restart-vote-modal').classList.add('hidden');
                 if (!accepted) document.getElementById('online-status').textContent = 'Restart byl zrušen.';
             });
-            onlineSocket.on('mpStartResult', ({ ok, error } = {}) => { document.getElementById('online-status').textContent = ok ? 'Hra spuštěna.' : (error || 'Hru se nepodařilo spustit.'); }); onlineSocket.on('mpTimer', ({ turnTimeLeft: serverTurnTimeLeft }) => {
+            onlineSocket.on('mpTimer', ({ turnTimeLeft: serverTurnTimeLeft }) => {
                 if (!onlineState) return;
                 onlineState.turnTimeLeft = serverTurnTimeLeft;
                 turnTimeLeft = serverTurnTimeLeft;
                 updateTurnTimerBadge();
+            });
+            onlineSocket.on('mpStartResult', ({ ok, error } = {}) => {
+                document.getElementById('online-status').textContent = ok
+                    ? 'Hra spuštěna.'
+                    : (error || 'Hru se nepodařilo spustit.');
             });
             onlineSocket.on('mpError', (message) => {
                 document.getElementById('online-status').textContent = message;
@@ -2338,7 +2347,11 @@
         }
 
         function startOnlineGame() {
-            if (onlineSocket) onlineSocket.emit('startGame');
+            if (!onlineSocket || !onlineSocket.connected) {
+                document.getElementById('online-status').textContent = 'Připojení ztraceno. Zkus obnovit stránku.';
+                return;
+            }
+            onlineSocket.emit('startGame');
         }
 
         function handleOnlinePlayerLeft({ name = '', silent = false } = {}) {
@@ -2364,11 +2377,27 @@
             document.getElementById('online-fill-bots-wrap').classList.add('hidden');
             document.getElementById('online-start-btn').classList.add('hidden');
             openMainMenu('play');
-            if (silent) { document.getElementById('online-status').textContent = 'Vytvoř místnost nebo se připoj kódem.'; } else { const isEn = localStorage.getItem('prsi_lang_v1') === 'en'; document.getElementById('online-status').textContent = isEn ? 'A player left the game.' : 'Hráč opustil hru.'; }
-                
+            if (silent) {
+                document.getElementById('online-status').textContent = 'Vytvoř místnost nebo se připoj kódem.';
+            } else {
+                const isEn = localStorage.getItem('prsi_lang_v1') === 'en';
+                document.getElementById('online-status').textContent = isEn
+                    ? 'A player left the game.'
+                    : 'Hráč opustil hru.';
+                showPlayerLeftNotice(isEn);
+            }
         }
 
-        function showPlayerLeftNotice(isEn = localStorage.getItem('prsi_lang_v1') === 'en') { const toast = document.getElementById('player-left-toast'); if (!toast) return; toast.textContent = isEn ? 'A player left the game.' : 'Hráč opustil hru.'; toast.classList.remove('hidden'); clearTimeout(window.playerLeftToastTimer); window.playerLeftToastTimer = setTimeout(() => toast.classList.add('hidden'), 4000); }          function setFillBots(enabled) {
+        function showPlayerLeftNotice(isEn = localStorage.getItem('prsi_lang_v1') === 'en') {
+            const toast = document.getElementById('player-left-toast');
+            if (!toast) return;
+            toast.textContent = isEn ? 'A player left the game.' : 'Hráč opustil hru.';
+            toast.classList.remove('hidden');
+            clearTimeout(window.playerLeftToastTimer);
+            window.playerLeftToastTimer = setTimeout(() => toast.classList.add('hidden'), 4000);
+        }
+
+        function setFillBots(enabled) {
             if (onlineSocket) onlineSocket.emit('setFillBots', { enabled });
         }
 
