@@ -13,9 +13,29 @@
             user-select: none;
             overflow: hidden;
         }
+        body.turn-flash::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            pointer-events: none;
+            box-shadow:
+                inset 0 0 42px 10px rgba(251, 191, 36, 0.18),
+                inset 0 0 110px 28px rgba(245, 158, 11, 0.10);
+            animation: turnEdgeFlash 1.35s ease-in-out infinite;
+        }
+        @keyframes turnEdgeFlash {
+            0%, 100% { opacity: 0.32; }
+            50% { opacity: 1; }
+        }
 
         body.table-blue {
             background: radial-gradient(circle, #1e3a5f 0%, #0f1f36 100%);
+        }
+
+        function syncTurnFlash() {
+            const localTurn = hasStartedGame && !gameOver && !isModalBlockingGame() && currentTurnIndex === 0 && !players[0]?.finished;
+            document.body.classList.toggle('turn-flash', localTurn);
         }
         body.table-burgundy {
             background: radial-gradient(circle, #5c1a28 0%, #2d0b12 100%);
@@ -612,7 +632,7 @@
                             <div id="play-online-desc" class="text-xs text-white/65">Vytvoř místnost nebo se připoj kódem.</div>
                         </div>
                     </div>
-                    <div id="online-status" class="text-xs text-white/70">Vytvoř místnost nebo se připoj kódem.</div>
+                    <div id="online-status" class="text-xs text-white/70"></div>
                     <div id="online-controls" class="grid sm:grid-cols-2 gap-2">
                         <button id="online-create-btn" onclick="createOnlineRoom()" class="bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">Vytvořit místnost</button>
                         <div class="flex gap-1">
@@ -1544,6 +1564,7 @@
             modal.classList.remove('hidden');
             modal.style.display = 'flex';
             updateTurnTimerBadge();
+            syncTurnFlash();
         }
 
         function completeOnboardingProfile() {
@@ -1624,11 +1645,13 @@
         function openResetConfirm() {
             const modal = document.getElementById('reset-confirm-modal');
             if (modal) modal.classList.remove('hidden');
+            syncTurnFlash();
         }
 
         function closeResetConfirm() {
             const modal = document.getElementById('reset-confirm-modal');
             if (modal) modal.classList.add('hidden');
+            syncTurnFlash();
         }
 
         function confirmResetAllStatsAndSettings() {
@@ -1703,6 +1726,7 @@
             if (!modal) return;
             modal.classList.remove('hidden');
             updateTurnTimerBadge();
+            syncTurnFlash();
         }
 
         function closeRestartConfirm() {
@@ -1710,6 +1734,7 @@
             if (!modal) return;
             modal.classList.add('hidden');
             updateTurnTimerBadge();
+            syncTurnFlash();
         }
 
         function confirmRestartGame() {
@@ -2343,7 +2368,7 @@
             onlineMode = true;
             setupOnlineSocket();
             openMainMenu('play');
-            document.getElementById('online-status').textContent = 'Vytvoř místnost nebo se připoj kódem.';
+            document.getElementById('online-status').textContent = '';
         }
 
         function createOnlineRoom() {
@@ -2392,7 +2417,7 @@
             document.getElementById('online-start-btn').classList.add('hidden');
             openMainMenu('play');
             if (silent) {
-                document.getElementById('online-status').textContent = 'Vytvoř místnost nebo se připoj kódem.';
+                document.getElementById('online-status').textContent = '';
             } else {
                 const isEn = localStorage.getItem('prsi_lang_v1') === 'en';
                 document.getElementById('online-status').textContent = isEn
@@ -2520,6 +2545,7 @@
             renderVoteModal();
             document.getElementById('gameover-modal').classList.remove('hidden');
             updateTurnTimerBadge();
+            syncTurnFlash();
         }
 
         function leaveGameToMenu() {
@@ -2556,6 +2582,7 @@
             if (closeBtn) closeBtn.classList.toggle('hidden', !hasStartedGame);
             openMenuSection(section);
             updateTurnTimerBadge();
+            syncTurnFlash();
         }
 
         function closeMainMenu() {
@@ -2565,6 +2592,7 @@
             menu.classList.add('hidden');
             menu.style.display = 'none';
             updateTurnTimerBadge();
+            syncTurnFlash();
         }
 
         function openMenuSection(section) {
@@ -3129,6 +3157,7 @@
             renderVoteModal();
             document.getElementById('gameover-modal').classList.remove('hidden');
             updateTurnTimerBadge();
+            syncTurnFlash();
         }
 
         function finalizeVoteDecision() {
