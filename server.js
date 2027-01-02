@@ -437,7 +437,7 @@ io.on('connection', (socket) => {
 
     socket.on('startGame', () => {
         const room = rooms.get(socket.data.roomCode);
-        if (!room || room.hostId !== socket.id || room.players.length < 2) return;
+        if (!room) { socket.emit('mpStartResult', { ok: false, error: 'Místnost již neexistuje.' }); return; } if (room.hostId !== socket.id) { socket.emit('mpStartResult', { ok: false, error: 'Pouze host může spustit hru.' }); return; } if (room.players.length < 2) { socket.emit('mpStartResult', { ok: false, error: 'Potřebuješ alespoň dva hráče.' }); return; } resetAndStartRoom(room); socket.emit('mpStartResult', { ok: true });
         resetAndStartRoom(room);
     });
 
