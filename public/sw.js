@@ -1,4 +1,4 @@
-const CACHE_NAME = 'prsi-pwa-v1';
+const CACHE_NAME = 'prsi-pwa-v2';
 const ASSETS = [
   '/prsi-hra/',
   '/prsi-hra/index.html',
@@ -24,6 +24,20 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  const isNavigation = event.request.mode === 'navigate';
+  const isHtml = event.request.destination === 'document' || event.request.url.endsWith('.html');
+  if (isNavigation || isHtml) {
+    event.respondWith(
+      fetch(event.request, { cache: 'no-store' })
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
+          return res;
+        })
+        .catch(() => caches.match(event.request))
+    );
+    return;
+  }
   event.respondWith(
     caches.match(event.request).then((cached) => {
       if (cached) return cached;

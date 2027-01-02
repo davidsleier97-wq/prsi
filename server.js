@@ -8,6 +8,14 @@ const app = express();
 const server = http.createServer(app);
 const io = new Server(server, { cors: { origin: '*' } });
 
+app.use((req, res, next) => {
+    if (req.path === '/sw.js' || req.path === '/hra.html' || req.path.endsWith('.html')) {
+        res.set('Cache-Control', 'no-cache, no-store, must-revalidate');
+        res.set('Pragma', 'no-cache');
+        res.set('Expires', '0');
+    }
+    next();
+});
 app.use(express.static(path.join(__dirname, 'public')));
 
 function sendPublicFile(fileName, req, res) {
@@ -437,8 +445,20 @@ io.on('connection', (socket) => {
 
     socket.on('startGame', () => {
         const room = rooms.get(socket.data.roomCode);
-        if (!room) { socket.emit('mpStartResult', { ok: false, error: 'Místnost již neexistuje.' }); return; } if (room.hostId !== socket.id) { socket.emit('mpStartResult', { ok: false, error: 'Pouze host může spustit hru.' }); return; } if (room.players.length < 2) { socket.emit('mpStartResult', { ok: false, error: 'Potřebuješ alespoň dva hráče.' }); return; } resetAndStartRoom(room); socket.emit('mpStartResult', { ok: true });
+        if (!room) {
+            socket.emit('mpStartResult', { ok: false, error: 'Místnost již neexistuje.' });
+            return;
+        }
+        if (room.hostId !== socket.id) {
+            socket.emit('mpStartResult', { ok: false, error: 'Pouze host může spustit hru.' });
+            return;
+        }
+        if (room.players.length < 2) {
+            socket.emit('mpStartResult', { ok: false, error: 'Potřebuješ alespoň dva hráče.' });
+            return;
+        }
         resetAndStartRoom(room);
+        socket.emit('mpStartResult', { ok: true });
     });
 
     socket.on('leaveGame', () => {
