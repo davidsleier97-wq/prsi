@@ -3049,6 +3049,7 @@
             const standBtn = document.getElementById('stand-btn');
             standBtn.classList.toggle('hidden', !(currentTurnIndex === 0 && !human.finished && acePending && !gameOver && !isAnimating));
             updateTurnTimerBadge();
+            syncTurnFlash();
         }
 
         function setMessage(text) { document.getElementById('game-message').textContent = text; }
