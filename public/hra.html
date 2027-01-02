@@ -2341,7 +2341,7 @@
             if (onlineSocket) onlineSocket.emit('startGame');
         }
 
-        function handleOnlinePlayerLeft({ name = '' } = {}) {
+        function handleOnlinePlayerLeft({ name = '', silent = false } = {}) {
             onlineMode = false;
             onlineState = null;
             onlineRoomCode = '';
@@ -2364,9 +2364,8 @@
             document.getElementById('online-fill-bots-wrap').classList.add('hidden');
             document.getElementById('online-start-btn').classList.add('hidden');
             openMainMenu('play');
-            document.getElementById('online-status').textContent = name
-                ? `${name} opustil hru.`
-                : 'Hráč opustil hru.';
+            if (silent) { document.getElementById('online-status').textContent = 'Vytvoř místnost nebo se připoj kódem.'; } else { const isEn = localStorage.getItem('prsi_lang_v1') === 'en'; document.getElementById('online-status').textContent = isEn ? 'A player left the game.' : 'Hráč opustil hru.'; }
+                
         }
 
         function setFillBots(enabled) {
@@ -2483,7 +2482,7 @@
         function leaveGameToMenu() {
             if (onlineMode && onlineSocket) {
                 onlineSocket.emit('leaveGame');
-                handleOnlinePlayerLeft({ name: '' });
+                handleOnlinePlayerLeft({ silent: true });
                 return;
             }
             clearTurnTimer();
