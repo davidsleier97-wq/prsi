@@ -2605,6 +2605,9 @@
         }
 
         function startBotGame() {
+            if (onlineMode && onlineSocket?.connected) onlineSocket.emit('leaveGame');
+            onlineMode = false;
+            onlineState = null;
             hasStartedGame = true;
             closeMainMenu();
             initGame();
