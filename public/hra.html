@@ -2305,7 +2305,7 @@
                 document.getElementById('restart-vote-modal').classList.add('hidden');
                 if (!accepted) document.getElementById('online-status').textContent = 'Restart byl zrušen.';
             });
-            onlineSocket.on('mpTimer', ({ turnTimeLeft: serverTurnTimeLeft }) => {
+            onlineSocket.on('mpStartResult', ({ ok, error } = {}) => { document.getElementById('online-status').textContent = ok ? 'Hra spuštěna.' : (error || 'Hru se nepodařilo spustit.'); }); onlineSocket.on('mpTimer', ({ turnTimeLeft: serverTurnTimeLeft }) => {
                 if (!onlineState) return;
                 onlineState.turnTimeLeft = serverTurnTimeLeft;
                 turnTimeLeft = serverTurnTimeLeft;
@@ -2393,7 +2393,7 @@
             fillInput.checked = state.fillBots === true;
             const startBtn = document.getElementById('online-start-btn');
             startBtn.classList.toggle('hidden', !isHost);
-            startBtn.disabled = state.players.length < 2;
+            startBtn.disabled = state.players.length < 2 || !onlineSocket?.connected;
             document.getElementById('online-status').textContent = isHost
                 ? (state.players.length < 2 ? 'Čekám na dalšího hráče.' : 'Můžeš spustit partii.')
                 : 'Čekám na hosta.';
