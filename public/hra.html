@@ -2368,7 +2368,7 @@
                 
         }
 
-        function setFillBots(enabled) {
+        function showPlayerLeftNotice(isEn = localStorage.getItem('prsi_lang_v1') === 'en') { const toast = document.getElementById('player-left-toast'); if (!toast) return; toast.textContent = isEn ? 'A player left the game.' : 'Hráč opustil hru.'; toast.classList.remove('hidden'); clearTimeout(window.playerLeftToastTimer); window.playerLeftToastTimer = setTimeout(() => toast.classList.add('hidden'), 4000); }          function setFillBots(enabled) {
             if (onlineSocket) onlineSocket.emit('setFillBots', { enabled });
         }
 
