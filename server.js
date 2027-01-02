@@ -110,6 +110,7 @@ function endRoomForPlayerLeave(room, player) {
     clearRoomTimer(room);
     const name = player.name || 'Hráč';
     io.to(room.code).except(player.id).emit('mpPlayerLeft', { name });
+    io.to(room.code).except(player.id).emit('mpRoomEnded', { name });
     room.players.forEach((p) => {
         const socket = io.sockets.sockets.get(p.id);
         if (socket) {
